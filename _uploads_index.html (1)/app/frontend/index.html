@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفهرس البصري — أمانة منطقة حائل</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --primary: #1A2A4F;
+  --secondary: #F7A5A5;
+  --accent: #FFDBB6;
+  --light: #FFF2EF;
+  --primary-dark: #111f3a;
+  --text-on-primary: #FFF2EF;
+  --card-bg: #fff;
+  --card-border: #f0e8e4;
+  --body-bg: #FFF2EF;
+  --muted: #8a7a75;
+  --tag-bg: rgba(26,42,79,0.08);
+  --tag-color: #1A2A4F;
+}
+
+body{font-family:'Tajawal',sans-serif;background:var(--body-bg);color:var(--primary);min-height:100vh;direction:rtl}
+
+/* ── Header ── */
+.header{
+  background:var(--primary);
+  padding:0 32px;
+  height:72px;
+  display:flex;align-items:center;gap:18px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 16px rgba(26,42,79,0.18);
+}
+.logo-wrap{
+  width:44px;height:44px;
+  background:var(--accent);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.header-titles{}
+.header-main{font-size:17px;font-weight:900;color:var(--light);letter-spacing:.3px}
+.header-sub{font-size:11px;color:var(--secondary);margin-top:2px;font-weight:500}
+.header-badge{
+  margin-right:auto;
+  background:rgba(255,219,182,0.15);
+  border:1px solid rgba(255,219,182,0.3);
+  color:var(--accent);
+  padding:5px 14px;border-radius:20px;
+  font-size:11px;font-weight:600;white-space:nowrap;
+}
+
+/* ── Main ── */
+.main{max-width:1280px;margin:0 auto;padding:24px 20px}
+
+/* ── Stats ── */
+.stats{display:flex;gap:12px;margin-bottom:20px}
+.stat{
+  flex:1;background:var(--primary);
+  border-radius:14px;padding:14px 16px;text-align:center;
+}
+.stat-n{font-size:26px;font-weight:900;color:var(--accent)}
+.stat-l{font-size:11px;color:var(--secondary);margin-top:3px}
+
+/* ── Search box ── */
+.search-wrap{
+  background:var(--primary);
+  border-radius:18px;padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 4px 20px rgba(26,42,79,0.12);
+}
+.search-label{font-size:12px;color:var(--secondary);margin-bottom:10px;font-weight:600;letter-spacing:.5px}
+.search-bar{display:flex;gap:10px;margin-bottom:16px}
+.sinput{
+  flex:1;padding:13px 18px;
+  background:rgba(255,242,239,0.1);
+  border:1px solid rgba(255,219,182,0.3);
+  border-radius:10px;
+  color:var(--light);
+  font-family:'Tajawal',sans-serif;font-size:15px;outline:none;
+}
+.sinput::placeholder{color:rgba(255,242,239,0.4)}
+.sinput:focus{border-color:var(--accent);background:rgba(255,242,239,0.15)}
+.sbtn{
+  padding:13px 24px;
+  background:linear-gradient(135deg,var(--accent),var(--secondary));
+  color:var(--primary);border:none;border-radius:10px;
+  font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:opacity .15s;
+}
+.sbtn:hover{opacity:.9}
+
+/* Autocomplete dropdown */
+.search-bar{position:relative}
+.autocomplete{
+  position:absolute;
+  top:calc(100% + 6px);
+  left:0;right:0;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:12px;
+  box-shadow:0 12px 40px rgba(26,42,79,0.25);
+  max-height:400px;
+  overflow-y:auto;
+  z-index:150;
+  display:none;
+  direction:rtl;
+  scrollbar-width:thin;
+  scrollbar-color:var(--primary) transparent;
+}
+.autocomplete.show{display:block;animation:acFade .15s ease}
+@keyframes acFade{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.autocomplete::-webkit-scrollbar{width:6px}
+.autocomplete::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px}
+
+.ac-section{
+  padding:8px 14px 4px;
+  font-size:10px;font-weight:700;
+  color:var(--muted);
+  text-transform:uppercase;letter-spacing:.5px;
+  background:rgba(26,42,79,0.03);
+  border-bottom:1px solid var(--card-border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ac-section-clear{
+  font-size:10px;
+  color:var(--secondary);
+  cursor:pointer;
+  background:none;border:none;
+  font-family:'Tajawal',sans-serif;
+  font-weight:600;
+  padding:2px 6px;border-radius:4px;
+  transition:background .15s;
+}
+.ac-section-clear:hover{background:rgba(247,165,165,0.15)}
+
+.ac-item{
+  padding:10px 14px;
+  display:flex;align-items:center;gap:10px;
+  cursor:pointer;
+  font-family:'Tajawal',sans-serif;
+  font-size:13px;
+  color:var(--primary);
+  transition:background .12s;
+  border-bottom:1px solid rgba(240,232,228,0.5);
+}
+.ac-item:last-child{border-bottom:none}
+.ac-item:hover,.ac-item.active{
+  background:linear-gradient(90deg, rgba(255,219,182,0.25), rgba(255,219,182,0.1));
+}
+.ac-icon{
+  flex-shrink:0;
+  width:28px;height:28px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--tag-bg);
+  border-radius:7px;
+  font-size:14px;
+}
+.ac-text{flex:1;min-width:0}
+.ac-main{
+  font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ac-main mark{
+  background:var(--accent);
+  color:var(--primary);
+  padding:0 2px;border-radius:3px;
+  font-weight:800;
+}
+.ac-meta{
+  font-size:10px;color:var(--muted);
+  margin-top:2px;
+  display:flex;align-items:center;gap:6px;
+}
+.ac-count{
+  background:var(--primary);
+  color:var(--accent);
+  padding:1px 7px;border-radius:8px;
+  font-size:10px;font-weight:700;
+  flex-shrink:0;
+}
+.ac-remove{
+  background:none;border:none;
+  color:var(--muted);
+  cursor:pointer;
+  padding:4px 8px;
+  font-size:14px;
+  border-radius:4px;
+  transition:all .15s;
+  font-family:'Tajawal',sans-serif;
+  opacity:0;
+}
+.ac-item:hover .ac-remove{opacity:1}
+.ac-remove:hover{background:rgba(247,165,165,0.2);color:var(--secondary)}
+
+.ac-empty{
+  padding:24px 14px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+.ac-empty .ac-empty-icon{
+  font-size:30px;margin-bottom:6px;opacity:.5;
+}
+.ac-footer{
+  padding:8px 14px;
+  font-size:10px;color:var(--muted);
+  background:rgba(26,42,79,0.03);
+  border-top:1px solid var(--card-border);
+  text-align:center;
+}
+.ac-footer kbd{
+  background:var(--primary);
+  color:var(--accent);
+  padding:1px 5px;
+  border-radius:3px;
+  font-size:9px;font-weight:700;
+  margin:0 2px;
+  font-family:monospace;
+}
+
+@media(max-width:600px){
+  .autocomplete{max-height:320px}
+  .ac-remove{opacity:1} /* always show on touch devices */
+}
+
+/* Smart search hints */
+.smart-hints{
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  margin-top:4px;
+}
+.hint-label{
+  font-size:11px;color:var(--secondary);font-weight:600;
+  margin-left:4px;
+}
+.hint{
+  padding:5px 11px;
+  background:rgba(255,219,182,0.1);
+  border:1px solid rgba(255,219,182,0.25);
+  border-radius:15px;
+  color:var(--light);
+  font-size:11px;font-weight:500;
+  cursor:pointer;font-family:'Tajawal',sans-serif;
+  transition:all .15s;
+  white-space:nowrap;
+}
+.hint:hover{
+  background:var(--accent);color:var(--primary);
+  border-color:var(--accent);
+  transform:translateY(-1px);
+}
+
+/* Smart search score badge on cards */
+.card .match-score{
+  position:absolute;top:8px;right:8px;
+  background:var(--primary);
+  color:var(--accent);
+  font-size:10px;font-weight:700;
+  padding:3px 8px;
+  border-radius:10px;
+  z-index:3;
+  box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Sort dropdown control */
+.sort-control{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;padding:10px 14px;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:10px;
+  flex-wrap:wrap;
+}
+.sort-label{
+  font-size:12px;font-weight:700;color:var(--primary);
+  display:flex;align-items:center;gap:6px;
+}
+.sort-select{
+  flex:1;min-width:180px;
+  padding:8px 12px;
+  background:var(--body-bg);
+  border:1px solid var(--card-border);
+  border-radius:8px;
+  color:var(--primary);
+  font-family:'Tajawal',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;outline:none;
+  transition:all .15s;
+  appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='%231A2A4F' d='M6 8L2 4h8z'/></svg>");
+  background-repeat:no-repeat;
+  background-position:left 10px center;
+  padding-left:30px;
+}
+.sort-select:hover{border-color:var(--primary)}
+.sort-select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,42,79,0.1)}
+.sort-indicator{
+  font-size:11px;color:var(--muted);
+  display:flex;align-items:center;gap:4px;
+}
+.sort-indicator strong{color:var(--primary);font-weight:700}
+.sort-control.hidden{display:none}
+
+@media(max-width:600px){
+  .sort-control{padding:8px 10px;gap:6px}
+  .sort-label{font-size:11px}
+  .sort-select{font-size:12px;min-width:140px}
+  .sort-indicator{width:100%;margin-top:4px}
+}
+
+/* Smart search summary banner */
+.smart-banner{
+  background:linear-gradient(135deg, rgba(26,42,79,0.08), rgba(255,219,182,0.15));
+  border:1px solid rgba(26,42,79,0.15);
+  border-right:4px solid var(--primary);
+  padding:12px 16px;
+  border-radius:10px;
+  margin-bottom:14px;
+  font-size:13px;
+  color:var(--primary);
+  line-height:1.7;
+}
+.smart-banner .sb-title{
+  font-weight:800;margin-bottom:4px;
+  display:flex;align-items:center;gap:6px;
+}
+.smart-banner .sb-terms{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;
+}
+.smart-banner .sb-term{
+  background:var(--tag-bg);
+  color:var(--tag-color);
+  padding:2px 9px;border-radius:10px;
+  font-size:11px;font-weight:600;
+}
+
+/* ── Category buttons ── */
+.cats-label{font-size:11px;color:var(--secondary);margin-bottom:8px;font-weight:600;letter-spacing:.5px}
+.cats{display:flex;flex-wrap:wrap;gap:7px}
+.cat{
+  padding:7px 14px;
+  background:rgba(255,242,239,0.08);
+  border:1px solid rgba(255,219,182,0.2);
+  border-radius:20px;font-size:12px;
+  color:rgba(255,242,239,0.7);
+  cursor:pointer;font-family:'Tajawal',sans-serif;
+  transition:all .15s;user-select:none;
+}
+.cat:hover{background:rgba(255,219,182,0.15);border-color:var(--accent);color:var(--accent)}
+.cat.on{background:var(--accent);border-color:var(--accent);color:var(--primary);font-weight:700}
+
+/* ── Status bar ── */
+.status{
+  padding:11px 18px;border-radius:10px;
+  font-size:13px;text-align:center;margin-bottom:16px;font-weight:600;
+}
+.s-idle{background:rgba(26,42,79,0.06);color:var(--primary);border:1px solid rgba(26,42,79,0.12)}
+.s-ok{background:rgba(26,42,79,0.08);color:var(--primary);border:1px solid rgba(26,42,79,0.15)}
+.s-err{background:rgba(247,165,165,0.15);color:#c0392b;border:1px solid rgba(247,165,165,0.3)}
+
+/* ── Results header ── */
+.rh{
+  font-size:13px;color:var(--muted);
+  margin-bottom:14px;padding-bottom:12px;
+  border-bottom:1px solid var(--card-border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.rh strong{color:var(--primary);font-weight:700}
+
+/* ── Grid ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+
+/* ── Card ── */
+.card{
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:14px;overflow:hidden;
+  text-decoration:none;display:block;
+  transition:all .2s;
+  box-shadow:0 2px 8px rgba(26,42,79,0.06);
+}
+.card:hover{
+  border-color:var(--primary);
+  transform:translateY(-3px);
+  box-shadow:0 8px 28px rgba(26,42,79,0.12);
+}
+.ph{
+  width:100%;height:160px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;
+  background:linear-gradient(135deg,var(--light),var(--accent));
+  border-bottom:1px solid var(--card-border);
+  position:relative;
+  overflow:hidden;
+}
+.ph img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+  transition:transform .3s ease, opacity .3s ease;
+  opacity:0;
+}
+.ph img.loaded{opacity:1}
+.card:hover .ph img{transform:scale(1.05)}
+.ph .fallback{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;
+  background:linear-gradient(135deg,var(--light),var(--accent));
+  z-index:0;
+}
+/* Skeleton shimmer placeholder */
+.ph .skeleton{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,
+    rgba(255,242,239,0.6) 0%,
+    rgba(255,219,182,0.9) 50%,
+    rgba(255,242,239,0.6) 100%);
+  background-size:200% 100%;
+  animation:shimmer 1.4s infinite linear;
+  z-index:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.ph .skeleton .spinner{
+  width:28px;height:28px;
+  border:3px solid rgba(26,42,79,0.15);
+  border-top-color:var(--primary);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+.ph .skeleton.hidden{display:none}
+@keyframes shimmer{
+  0%{background-position:200% 0}
+  100%{background-position:-200% 0}
+}
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+.ph img{position:relative;z-index:2}
+.cinfo{padding:11px 13px}
+.cname{
+  font-size:12px;font-weight:700;color:var(--primary);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px;
+}
+.cdesc{
+  font-size:11px;color:var(--muted);line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.ccat{
+  display:inline-flex;align-items:center;gap:4px;
+  margin-top:8px;font-size:10px;padding:3px 9px;
+  border-radius:5px;
+  background:var(--tag-bg);color:var(--tag-color);font-weight:600;
+}
+
+/* Highlighted matching terms — multi-color by semantic concept */
+.cname mark, .cdesc mark, .ccat mark{
+  padding:0 3px;
+  border-radius:3px;
+  font-weight:800;
+  box-shadow:0 0 0 1px rgba(0,0,0,0.08);
+  transition:transform .1s;
+}
+.cdesc mark{font-weight:700}
+
+/* Concept colors — same palette used in the legend */
+mark.c-place    {background:rgba(255,219,100,0.65); color:#5a4800}  /* 🟡 place/location */
+mark.c-time     {background:rgba(134,230,158,0.65); color:#114d1e}  /* 🟢 time */
+mark.c-people   {background:rgba(255,170,110,0.75); color:#5a2400}  /* 🟠 people */
+mark.c-nature   {background:rgba(162,230,172,0.7);  color:#0d3d18}  /* 🍀 nature */
+mark.c-weather  {background:rgba(150,200,255,0.75); color:#0c2a4a}  /* 🔵 weather */
+mark.c-event    {background:rgba(255,155,190,0.7);  color:#5a0a2a}  /* 💗 event */
+mark.c-color    {background:linear-gradient(90deg,#ffb3d0,#fddc7a,#b8e8b8); color:#3a2040} /* 🌈 color */
+mark.c-sport    {background:rgba(200,170,255,0.75); color:#2a1850}  /* 💜 sport */
+mark.c-culture  {background:rgba(230,190,130,0.75); color:#3d2700}  /* 🟤 culture/religion */
+mark.c-default  {background:rgba(255,219,182,0.7);  color:var(--primary)}
+
+/* Concept color legend above results */
+.concept-legend{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:12px 14px;margin-bottom:14px;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:10px;
+  align-items:center;
+}
+.concept-legend .legend-title{
+  font-size:11px;font-weight:800;color:var(--primary);
+  display:flex;align-items:center;gap:5px;
+  padding-left:8px;
+  border-left:2px solid var(--accent);
+  white-space:nowrap;
+}
+.legend-item{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:600;
+  padding:4px 10px;
+  border-radius:14px;
+  border:1px solid rgba(0,0,0,0.06);
+  white-space:nowrap;
+}
+.legend-swatch{
+  width:12px;height:12px;border-radius:3px;
+  box-shadow:0 0 0 1px rgba(0,0,0,0.08);
+}
+
+/* ── Divider ── */
+.section-title{
+  font-size:14px;font-weight:800;color:var(--primary);
+  margin:20px 0 12px;padding-right:12px;
+  border-right:3px solid var(--accent);
+}
+
+@media(max-width:600px){
+  .stats{flex-wrap:wrap}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .header-badge{display:none}
+  .header-main{font-size:14px}
+}
+
+/* ── Lightbox ── */
+.lightbox{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(17,31,58,0.92);
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);
+  animation:fadeIn .2s ease;
+}
+.lightbox.active{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.lb-stage{
+  position:relative;
+  max-width:92vw;max-height:88vh;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+}
+.lb-img-wrap{
+  position:relative;
+  max-width:90vw;max-height:78vh;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.3);
+  border-radius:12px;overflow:hidden;
+  min-width:300px;min-height:200px;
+}
+.lb-img{
+  max-width:90vw;max-height:78vh;
+  object-fit:contain;
+  display:block;
+  opacity:0;transition:opacity .3s ease;
+}
+.lb-img.loaded{opacity:1}
+.lb-spinner{
+  position:absolute;
+  width:48px;height:48px;
+  border:4px solid rgba(255,242,239,0.2);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+.lb-spinner.hidden{display:none}
+.lb-info{
+  color:var(--light);
+  padding:14px 18px;
+  text-align:center;
+  max-width:90vw;
+}
+.lb-title{font-size:16px;font-weight:700;margin-bottom:4px;color:var(--accent)}
+.lb-desc{font-size:12px;color:rgba(255,242,239,0.7);line-height:1.6}
+.lb-counter{
+  font-size:11px;color:rgba(255,242,239,0.5);
+  margin-top:6px;font-weight:600;letter-spacing:.5px;
+}
+.lb-btn{
+  position:absolute;
+  background:rgba(26,42,79,0.85);
+  border:1px solid rgba(255,219,182,0.3);
+  color:var(--accent);
+  width:48px;height:48px;
+  border-radius:50%;
+  font-size:22px;font-weight:700;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+  z-index:10;
+  font-family:'Tajawal',sans-serif;
+}
+.lb-btn:hover{background:var(--accent);color:var(--primary);transform:scale(1.08)}
+.lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+.lb-prev:hover{transform:translateY(-50%) scale(1.08)}
+.lb-next{right:20px;top:50%;transform:translateY(-50%)}
+.lb-next:hover{transform:translateY(-50%) scale(1.08)}
+.lb-close{top:20px;right:20px;width:42px;height:42px;font-size:20px}
+.lb-open{
+  position:absolute;top:20px;left:20px;
+  background:rgba(26,42,79,0.85);
+  border:1px solid rgba(255,219,182,0.3);
+  color:var(--accent);
+  padding:8px 14px;border-radius:20px;
+  font-size:12px;font-weight:600;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  transition:all .15s;
+  font-family:'Tajawal',sans-serif;
+}
+.lb-open:hover{background:var(--accent);color:var(--primary)}
+
+/* Slideshow play/pause button */
+.lb-play{
+  position:absolute;top:20px;left:140px;
+  background:rgba(26,42,79,0.85);
+  border:1px solid rgba(255,219,182,0.3);
+  color:var(--accent);
+  padding:8px 14px;border-radius:20px;
+  font-size:12px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:all .15s;z-index:10;
+  font-family:'Tajawal',sans-serif;
+}
+.lb-play:hover{background:var(--accent);color:var(--primary)}
+.lb-play.playing{background:var(--accent);color:var(--primary);border-color:var(--accent)}
+
+/* Download button */
+.lb-download{
+  position:absolute;top:20px;left:260px;
+  background:rgba(26,42,79,0.85);
+  border:1px solid rgba(255,219,182,0.3);
+  color:var(--accent);
+  padding:8px 14px;border-radius:20px;
+  font-size:12px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:all .15s;z-index:10;
+  font-family:'Tajawal',sans-serif;
+}
+.lb-download:hover{background:var(--accent);color:var(--primary)}
+.lb-download:disabled{opacity:.6;cursor:wait}
+.lb-download .dl-spinner{
+  width:12px;height:12px;
+  border:2px solid rgba(255,219,182,0.3);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  display:none;
+}
+.lb-download.loading .dl-spinner{display:inline-block}
+.lb-download.loading .dl-icon{display:none}
+
+/* Share button */
+.lb-share{
+  position:absolute;top:20px;left:360px;
+  background:rgba(26,42,79,0.85);
+  border:1px solid rgba(255,219,182,0.3);
+  color:var(--accent);
+  padding:8px 14px;border-radius:20px;
+  font-size:12px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:all .15s;z-index:10;
+  font-family:'Tajawal',sans-serif;
+}
+.lb-share:hover{background:var(--accent);color:var(--primary)}
+.lb-share:disabled{opacity:.6;cursor:wait}
+.lb-share.copied{background:#4ade80;color:var(--primary);border-color:#4ade80}
+
+/* Toast notification */
+.lb-toast{
+  position:fixed;
+  bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--primary);
+  color:var(--accent);
+  border:1px solid var(--accent);
+  padding:12px 20px;
+  border-radius:10px;
+  font-size:13px;font-weight:600;
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  z-index:2000;
+  opacity:0;
+  transition:all .3s ease;
+  pointer-events:none;
+  max-width:90vw;
+  font-family:'Tajawal',sans-serif;
+  direction:rtl;
+}
+.lb-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.lb-toast.error{border-color:var(--secondary);color:var(--secondary)}
+
+/* Thumbnail strip */
+.lb-strip{
+  position:absolute;
+  bottom:14px;left:50%;transform:translateX(-50%);
+  display:flex;gap:6px;
+  padding:8px 12px;
+  background:rgba(26,42,79,0.75);
+  border:1px solid rgba(255,219,182,0.2);
+  border-radius:12px;
+  max-width:92vw;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-behavior:smooth;
+  z-index:8;
+  backdrop-filter:blur(8px);
+  scrollbar-width:thin;
+  scrollbar-color:var(--accent) transparent;
+}
+.lb-strip::-webkit-scrollbar{height:6px}
+.lb-strip::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+.lb-strip::-webkit-scrollbar-track{background:transparent}
+.lb-thumb{
+  flex:0 0 auto;
+  width:60px;height:44px;
+  border-radius:6px;overflow:hidden;
+  cursor:pointer;
+  border:2px solid transparent;
+  opacity:.55;
+  transition:all .2s;
+  position:relative;
+  background:rgba(255,242,239,0.1);
+}
+.lb-thumb:hover{opacity:.9;transform:translateY(-2px)}
+.lb-thumb.active{
+  opacity:1;
+  border-color:var(--accent);
+  transform:translateY(-3px);
+  box-shadow:0 4px 12px rgba(255,219,182,0.4);
+}
+.lb-thumb img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+  opacity:0;transition:opacity .2s;
+}
+.lb-thumb img.loaded{opacity:1}
+
+/* Slideshow progress bar */
+.lb-progress{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:3px;
+  background:rgba(255,242,239,0.15);
+  overflow:hidden;
+  z-index:5;
+}
+.lb-progress-bar{
+  height:100%;
+  background:linear-gradient(90deg,var(--accent),var(--secondary));
+  width:0%;
+  transition:width .1s linear;
+  box-shadow:0 0 8px rgba(255,219,182,0.6);
+}
+.lb-progress.hidden{display:none}
+
+@media(max-width:600px){
+  .lb-prev{left:8px;width:40px;height:40px;font-size:18px}
+  .lb-next{right:8px;width:40px;height:40px;font-size:18px}
+  .lb-close{top:10px;right:10px}
+  .lb-open{top:10px;left:10px;font-size:11px;padding:5px 9px}
+  .lb-play{top:10px;left:90px;font-size:11px;padding:5px 9px}
+  .lb-download{top:10px;left:160px;font-size:11px;padding:5px 9px}
+  .lb-share{top:10px;left:220px;font-size:11px;padding:5px 9px}
+  .lb-title{font-size:14px}
+  .lb-strip{bottom:10px;padding:6px 8px;gap:4px;max-width:96vw}
+  .lb-thumb{width:48px;height:36px}
+  /* Hide text labels on mobile, keep only icons */
+  .lb-play #lb-play-text{display:none}
+  .lb-download #lb-dl-text{display:none}
+  .lb-share #lb-share-text{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="header">
+  <div class="logo-wrap">🗂</div>
+  <div class="header-titles">
+    <div class="header-main">الفهرس البصري — أمانة منطقة حائل</div>
+    <div class="header-sub">إدارة الإعلام والاتصال المؤسسي</div>
+  </div>
+  <div class="header-badge">📸 108 صورة مفهرسة</div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="sn-total">108</div><div class="stat-l">إجمالي الصور</div></div>
+    <div class="stat"><div class="stat-n" id="sn-res">—</div><div class="stat-l">نتائج البحث</div></div>
+    <div class="stat"><div class="stat-n">12</div><div class="stat-l">الفئات</div></div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <div class="search-label">🤖 بحث ذكي باللغة الطبيعية</div>
+    <div class="search-bar">
+      <input class="sinput" id="sq" placeholder="جرّب: صور حدائق ليلية، احتفالات ملونة، جبال عند الغروب، عمال يزرعون أزهار..."
+             autocomplete="off"
+             oninput="onSearchInput()"
+             onkeydown="onSearchKeydown(event)"
+             onfocus="showAutocomplete()"/>
+      <button class="sbtn" onclick="doSearch();hideAutocomplete()">بحث ذكي ✨</button>
+      <div class="autocomplete" id="autocomplete"></div>
+    </div>
+    <div class="smart-hints">
+      <span class="hint-label">💡 اقتراحات:</span>
+      <button class="hint" onclick="quickSearch('صور حدائق ليلية')">🌃 حدائق ليلية</button>
+      <button class="hint" onclick="quickSearch('جبال عند الغروب')">🌄 جبال عند الغروب</button>
+      <button class="hint" onclick="quickSearch('احتفالات ملونة')">🎉 احتفالات ملونة</button>
+      <button class="hint" onclick="quickSearch('عمال يزرعون أزهار')">🌺 عمال يزرعون</button>
+      <button class="hint" onclick="quickSearch('أطفال في الحديقة')">👶 أطفال</button>
+      <button class="hint" onclick="quickSearch('تصوير جوي ليلي')">🚁 تصوير جوي</button>
+      <button class="hint" onclick="quickSearch('أمطار وغيوم')">🌧 أمطار</button>
+    </div>
+    <div class="cats-label" style="margin-top:14px">📂 تصفح حسب الفئة</div>
+    <div class="cats" id="cats-wrap"></div>
+  </div>
+
+  <!-- Status -->
+  <div id="status" class="status s-idle">اختر فئة أو اكتب كلمة للبحث في 108 صورة</div>
+
+  <!-- Sort control -->
+  <div id="sort-control" class="sort-control hidden">
+    <span class="sort-label">🔀 ترتيب النتائج:</span>
+    <select class="sort-select" id="sort-select" onchange="applySortAndRerender()">
+      <option value="relevance">✨ الأكثر صلة (افتراضي)</option>
+      <option value="newest">🆕 الأحدث (حسب السنة)</option>
+      <option value="category">📂 حسب الفئة</option>
+      <option value="alphabetical">🔤 الاسم أبجدياً (أ ← ي)</option>
+      <option value="alphabetical-desc">🔤 الاسم عكسياً (ي ← أ)</option>
+    </select>
+    <span class="sort-indicator" id="sort-indicator"></span>
+  </div>
+
+  <!-- Results header -->
+  <div id="rh" style="display:none" class="rh"></div>
+
+  <!-- Grid -->
+  <div id="grid" class="grid"></div>
+
+</div>
+
+<!-- ══ LIGHTBOX ══ -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="lb-btn lb-close" onclick="closeLightbox()" title="إغلاق (ESC)">✕</button>
+  <button class="lb-btn lb-prev" onclick="lbNav(-1)" title="السابق">›</button>
+  <button class="lb-btn lb-next" onclick="lbNav(1)" title="التالي">‹</button>
+  <a class="lb-open" id="lb-open" href="#" target="_blank" rel="noopener" title="فتح في Google Drive">🔗 فتح في Drive</a>
+  <button class="lb-play" id="lb-play" onclick="toggleSlideshow()" title="تشغيل/إيقاف (Space)"><span id="lb-play-icon">▶</span> <span id="lb-play-text">عرض تلقائي</span></button>
+  <button class="lb-download" id="lb-download" onclick="downloadCurrentImage()" title="تحميل بالجودة العالية"><span class="dl-icon">⬇</span><span class="dl-spinner"></span> <span id="lb-dl-text">تحميل</span></button>
+  <button class="lb-share" id="lb-share" onclick="shareCurrentImage()" title="مشاركة الصورة (S)"><span id="lb-share-icon">↗</span> <span id="lb-share-text">مشاركة</span></button>
+  <div class="lb-stage">
+    <div class="lb-img-wrap">
+      <div class="lb-spinner" id="lb-spinner"></div>
+      <img class="lb-img" id="lb-img" alt="" />
+    </div>
+    <div class="lb-info">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-desc" id="lb-desc"></div>
+      <div class="lb-counter" id="lb-counter"></div>
+    </div>
+  </div>
+  <div class="lb-strip" id="lb-strip"></div>
+  <div class="lb-progress hidden" id="lb-progress">
+    <div class="lb-progress-bar" id="lb-progress-bar"></div>
+  </div>
+</div>
+
+<!-- ══ Toast ══ -->
+<div class="lb-toast" id="lb-toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+// الفهرس — كل صورة: id, name, url, cat, desc
+// cat = الفئة الوحيدة للصورة
+// ══════════════════════════════════════════
+const INDEX = [
+
+  // ══ حائل الخضراء — حدائق وممشى ══
+  {id:"1vJo8F6S4eQjL1t0WqgbeJK-RGfXlppN1",name:"ممشى الألوان ليلاً",url:"https://drive.google.com/file/d/1vJo8F6S4eQjL1t0WqgbeJK-RGfXlppN1/view",cat:"حدائق وممشى",desc:"دوار مضيء بالألوان ليلاً، أضواء برتقالية، ممشى دائري، سيارات، إضاءة"},
+  {id:"1nQf2HIJmJVWuvA18ugXlZ7aUBKmZpfaO",name:"حائل الخضراء — شارع رئيسي",url:"https://drive.google.com/file/d/1nQf2HIJmJVWuvA18ugXlZ7aUBKmZpfaO/view",cat:"حدائق وممشى",desc:"شارع رئيسي، تمثال ذهبي، نخيل، سيارات، نهار"},
+  {id:"1Yu4EVzm4DRRfQzUk1YEqtGxjQQlo5yl3",name:"حديقة وأشخاص يمشون",url:"https://drive.google.com/file/d/1Yu4EVzm4DRRfQzUk1YEqtGxjQQlo5yl3/view",cat:"حدائق وممشى",desc:"حديقة، ممشى، أشخاص يمشون، نخيل، جبال، عشب"},
+  {id:"17nubc5tmP_7EYHFtE8UgaARZatbTAFxh",name:"ممشى مشاة نهاراً",url:"https://drive.google.com/file/d/17nubc5tmP_7EYHFtE8UgaARZatbTAFxh/view",cat:"حدائق وممشى",desc:"ممشى مشاة، أشخاص يمشون، أشجار صفراء، جبال"},
+  {id:"1Dsv4Vp5C-zgon5HhZq7p-K44BuNUVpdF",name:"طفل يركب دراجة في الممشى",url:"https://drive.google.com/file/d/1Dsv4Vp5C-zgon5HhZq7p-K44BuNUVpdF/view",cat:"حدائق وممشى",desc:"ممشى، طفل يركب دراجة، أشجار مزهرة، أطفال"},
+  {id:"1K3-w9l-gLuQgE5tob0nZB_oGZsg5BIHw",name:"حديقة واسعة وأشخاص",url:"https://drive.google.com/file/d/1K3-w9l-gLuQgE5tob0nZB_oGZsg5BIHw/view",cat:"حدائق وممشى",desc:"حديقة واسعة، أشخاص يمشون، نخيل، عشب أخضر، جبال"},
+  {id:"1-cLPK9TOWnK2Na5KWjMxF8M_CUnhyTvL",name:"حديقة — أشخاص ونخيل",url:"https://drive.google.com/file/d/1-cLPK9TOWnK2Na5KWjMxF8M_CUnhyTvL/view",cat:"حدائق وممشى",desc:"حديقة، أشخاص يمشون، نخيل، عشب، جبال"},
+  {id:"1wzZX9rcUTO3qXnhSEI63c3ElqoxNoJ2A",name:"زوجان يمشيان في الممشى",url:"https://drive.google.com/file/d/1wzZX9rcUTO3qXnhSEI63c3ElqoxNoJ2A/view",cat:"حدائق وممشى",desc:"ممشى، زوجان يمشيان، أشجار صفراء، هادئ"},
+  {id:"1tdUx9TQQtH0JUmiKApfDKb5HOS6VfK2O",name:"زوجان وأزهار ملونة",url:"https://drive.google.com/file/d/1tdUx9TQQtH0JUmiKApfDKb5HOS6VfK2O/view",cat:"حدائق وممشى",desc:"زوجان يمشيان، أزهار ملونة، أشجار، ألعاب أطفال في الخلف"},
+  {id:"1xOytD7F8GShLu05TauXM6A4XQgiZnqjN",name:"ممشى واسع وعشب",url:"https://drive.google.com/file/d/1xOytD7F8GShLu05TauXM6A4XQgiZnqjN/view",cat:"حدائق وممشى",desc:"ممشى واسع، أشخاص يمشون، نجيلة، إضاءة، جبال"},
+  {id:"1QySWGVz9rTKPKvP8ybRsufhvQqPfMJuP",name:"ممشى ليلي إضاءة زرقاء",url:"https://drive.google.com/file/d/1QySWGVz9rTKPKvP8ybRsufhvQqPfMJuP/view",cat:"حدائق وممشى",desc:"ممشى ليلي مضيء، أشجار خضراء، إضاءة زرقاء، هادئ"},
+  {id:"1rnjX_js4Cd6uncE4BdqneOUfFLDuL_z2",name:"عائلة في الحديقة",url:"https://drive.google.com/file/d/1rnjX_js4Cd6uncE4BdqneOUfFLDuL_z2/view",cat:"حدائق وممشى",desc:"عائلة، أب وأطفال، طفل يركب دراجة، حديقة، عشب"},
+  {id:"1midxSnR1GCg49RZ10NoH5O6WbFTMmCFq",name:"زهور حمراء وبيضاء",url:"https://drive.google.com/file/d/1midxSnR1GCg49RZ10NoH5O6WbFTMmCFq/view",cat:"حدائق وممشى",desc:"حديقة، زهور حمراء وبيضاء، نخيل، جبال"},
+  {id:"1eFg68kgdq_0SmWxFz_UiFsTscj4is8lg",name:"حديقة ونخلة وجبال",url:"https://drive.google.com/file/d/1eFg68kgdq_0SmWxFz_UiFsTscj4is8lg/view",cat:"حدائق وممشى",desc:"حديقة، نخلة، ألعاب أطفال ملونة، جبال صخرية"},
+
+  // ══ تصوير جوي — درون ══
+  {id:"1gqR2CCi7vcVm9WSL1rnXUqvB-rwR4-fG",name:"حديقة من الجو — مغرب",url:"https://drive.google.com/file/d/1gqR2CCi7vcVm9WSL1rnXUqvB-rwR4-fG/view",cat:"تصوير جوي",desc:"حديقة من الجو، وقت المغرب، ألعاب أطفال، شارع، جبال، غيوم"},
+  {id:"1LiGFTLB-z9_CZt6PRT-24ZcQl-rtwPRi",name:"شارع رئيسي من الجو — غروب",url:"https://drive.google.com/file/d/1LiGFTLB-z9_CZt6PRT-24ZcQl-rtwPRi/view",cat:"تصوير جوي",desc:"شارع رئيسي من الجو، غروب، حديقة، مباني، جبال"},
+  {id:"1JNmIZKNDJSscgcY9hm5Od26lcZAwSwpd",name:"حديقة غروب — أسر جالسة",url:"https://drive.google.com/file/d/1JNmIZKNDJSscgcY9hm5Od26lcZAwSwpd/view",cat:"تصوير جوي",desc:"حديقة، غروب الشمس، أسر تجلس، عشب، نخيل، جبال"},
+  {id:"1sO4mh98a1qmHl8402ySpXKHmAaelTNwV",name:"حائل ليلاً من الجو",url:"https://drive.google.com/file/d/1sO4mh98a1qmHl8402ySpXKHmAaelTNwV/view",cat:"تصوير جوي",desc:"حائل ليلاً من الجو، شارع مضيء، حدائق، جبال، غروب"},
+  {id:"1TZG4ZluNpuAfq0QBQGYkSbJR2jtP6i5r",name:"ملعب رياضي ليلاً من الجو",url:"https://drive.google.com/file/d/1TZG4ZluNpuAfq0QBQGYkSbJR2jtP6i5r/view",cat:"تصوير جوي",desc:"حديقة رياضية، ملعب كرة قدم، ألعاب أطفال، أضواء، ليلاً"},
+  {id:"1EaMiieMnQg6bcno3zd1TZVzSgIjHcNJu",name:"مدينة وملاعب ليلاً",url:"https://drive.google.com/file/d/1EaMiieMnQg6bcno3zd1TZVzSgIjHcNJu/view",cat:"تصوير جوي",desc:"مدينة ليلاً، ملاعب كرة قدم مضاءة، مسجد، شوارع"},
+  {id:"1cBg11566pNDpAVG8ld8itA5hHnLC5c8s",name:"شارع وحديقة من الجو",url:"https://drive.google.com/file/d/1cBg11566pNDpAVG8ld8itA5hHnLC5c8s/view",cat:"تصوير جوي",desc:"شارع رئيسي، حديقة، ألعاب أطفال، جبال صخرية"},
+  {id:"1WXvejyiOImG1ZjNjCaETzf2-rzssaaFI",name:"شارع تجاري من الجو",url:"https://drive.google.com/file/d/1WXvejyiOImG1ZjNjCaETzf2-rzssaaFI/view",cat:"تصوير جوي",desc:"شارع تجاري، ممشى متموج، أمطار، مباني سكنية"},
+  {id:"1z8iv9uh64BxAD26ajUMMAXkdKMHdPMmD",name:"حائل الخضراء من الجو",url:"https://drive.google.com/file/d/1z8iv9uh64BxAD26ajUMMAXkdKMHdPMmD/view",cat:"تصوير جوي",desc:"تصوير جوي، حائل، خضراء، طبيعة"},
+
+  // ══ أمطار وطقس ══
+  {id:"1Q23vuQZeTmqzdf-6YVnwJ2Igd9D_nf1V",name:"دوار ضخم — يوم ممطر",url:"https://drive.google.com/file/d/1Q23vuQZeTmqzdf-6YVnwJ2Igd9D_nf1V/view",cat:"أمطار وطقس",desc:"دوار ضخم، شاشة LED، طريق رئيسي، أمطار، طقس غائم، صحراء"},
+  {id:"19ue84PlfxDA7jlMffy09eKNnHspathgu",name:"حائل — أمطار أبريل 2026",url:"https://drive.google.com/file/d/19ue84PlfxDA7jlMffy09eKNnHspathgu/view",cat:"أمطار وطقس",desc:"حائل من الجو، أمطار، مسجد كبير، شارع رئيسي، غيوم داكنة"},
+  {id:"1eMnNb4HqJlSK2A9yFHDQFaFzRqJL90Z5",name:"شوارع بعد المطر",url:"https://drive.google.com/file/d/1eMnNb4HqJlSK2A9yFHDQFaFzRqJL90Z5/view",cat:"أمطار وطقس",desc:"حائل من الجو، شارع رئيسي، حديقة، غيوم ماطرة"},
+
+  // ══ عمال وتشجير ══
+  {id:"17Q4nu-DO18CRlbrxjpILpqAtFAYH3HmO",name:"عامل يزرع زهور — من الجو",url:"https://drive.google.com/file/d/17Q4nu-DO18CRlbrxjpILpqAtFAYH3HmO/view",cat:"عمال وتشجير",desc:"عامل يزرع زهور حمراء، من الجو، سترة صفراء، ري، تشجير"},
+  {id:"1KpqhDimLKngzcCmYQvrshiY_6mO2Vly7",name:"عمال يزرعون على الشارع",url:"https://drive.google.com/file/d/1KpqhDimLKngzcCmYQvrshiY_6mO2Vly7/view",cat:"عمال وتشجير",desc:"عمال يزرعون زهور على شارع، شاحنة ورود، سترة صفراء، من الجو"},
+  {id:"15fHW3j0LmPfiGOI04zKGD8sBV_WmOO-C",name:"تشجير زهور العيد 3",url:"https://drive.google.com/file/d/15fHW3j0LmPfiGOI04zKGD8sBV_WmOO-C/view",cat:"عمال وتشجير",desc:"عمال تشجير، زهور، نباتات، بيئة"},
+  {id:"1s2Pv1YI5ExNtY6e62QntFHsE0VYFxNrz",name:"تشجير زهور العيد 4",url:"https://drive.google.com/file/d/1s2Pv1YI5ExNtY6e62QntFHsE0VYFxNrz/view",cat:"عمال وتشجير",desc:"عمال، زراعة، تشجير، زهور"},
+  {id:"1XfkiQhViv-SHRLn0bU9G3rDYgk_gOwNU",name:"تشجير زهور العيد 5",url:"https://drive.google.com/file/d/1XfkiQhViv-SHRLn0bU9G3rDYgk_gOwNU/view",cat:"عمال وتشجير",desc:"عمال، زراعة، تشجير، زهور"},
+  {id:"1ktOf57lN_FfwLycNToqrwVJO04zuHGUm",name:"تشجير زهور العيد 6",url:"https://drive.google.com/file/d/1ktOf57lN_FfwLycNToqrwVJO04zuHGUm/view",cat:"عمال وتشجير",desc:"عمال، زراعة، زهور ملونة"},
+  {id:"1Y6mAHSfibgI3xw1n4VrB-AZ0n0YcjcT5",name:"تشجير زهور العيد 7",url:"https://drive.google.com/file/d/1Y6mAHSfibgI3xw1n4VrB-AZ0n0YcjcT5/view",cat:"عمال وتشجير",desc:"عمال تشجير، زهور، نباتات"},
+  {id:"1x8XRFgxa3yUcaDKsiqmfLwSx73xxVqpj",name:"تشجير زهور العيد 8",url:"https://drive.google.com/file/d/1x8XRFgxa3yUcaDKsiqmfLwSx73xxVqpj/view",cat:"عمال وتشجير",desc:"عمال، زراعة، تشجير، زهور"},
+
+  // ══ يوم التأسيس ══
+  {id:"1ExApqFIBcMFN7lehj143G5u8bxJPz8to",name:"إطلاق بالونات — التأسيس 2025",url:"https://drive.google.com/file/d/1ExApqFIBcMFN7lehj143G5u8bxJPz8to/view",cat:"يوم التأسيس",desc:"احتفال يوم التأسيس 2025، إطلاق بالونات حمراء وبيضاء، حشد، نخيل"},
+  {id:"10Si4gXKsmonDbS4i_Q7ifHtH9rAfA3tT",name:"حائل ليلة التأسيس 2025 — درون",url:"https://drive.google.com/file/d/10Si4gXKsmonDbS4i_Q7ifHtH9rAfA3tT/view",cat:"يوم التأسيس",desc:"شارع مكتظ بالسيارات ليلة التأسيس، جبال عجا، أضواء"},
+  {id:"1EDHGsjw0WlGH2JN7SeC1X4DB4UNqe3vt",name:"ألعاب نارية — التأسيس 2024",url:"https://drive.google.com/file/d/1EDHGsjw0WlGH2JN7SeC1X4DB4UNqe3vt/view",cat:"يوم التأسيس",desc:"ألعاب نارية فوق الجبال ليلاً، ألوان خضراء وحمراء، تأسيس 2024"},
+  {id:"1ws-Yh-NrQbToTh2iuPGy93uxpzeFRGkw",name:"عرض طائرات مضيئة — التأسيس 2024",url:"https://drive.google.com/file/d/1ws-Yh-NrQbToTh2iuPGy93uxpzeFRGkw/view",cat:"يوم التأسيس",desc:"عرض طائرات مضيئة في السماء، صورة وجه، حائل ليلاً من الجو"},
+  {id:"1ZosRROjl2PaC20WxfPVdd2DJcukLGYgB",name:"فعالية تراثية ليلية — التأسيس",url:"https://drive.google.com/file/d/1ZosRROjl2PaC20WxfPVdd2DJcukLGYgB/view",cat:"يوم التأسيس",desc:"فعالية تراثية ليلية، رجلان، إضاءة وأقمار، احتفال"},
+  {id:"1JWU-Dp_Xk9Iq2YssX79uNzmORGRosDpr",name:"التأسيس 2025 — لقطة 2",url:"https://drive.google.com/file/d/1JWU-Dp_Xk9Iq2YssX79uNzmORGRosDpr/view",cat:"يوم التأسيس",desc:"احتفال يوم التأسيس 2025"},
+  {id:"1IurUGbHfwBgW3kQx6pg8DMV8ARDqwODW",name:"التأسيس 2024 — درون",url:"https://drive.google.com/file/d/1IurUGbHfwBgW3kQx6pg8DMV8ARDqwODW/view",cat:"يوم التأسيس",desc:"تصوير جوي، تأسيس 2024، حائل"},
+
+  // ══ اليوم الوطني ══
+  {id:"1b74IOEHwsCWajHS33nAr2tQ14R3aYFwt",name:"حفل اليوم الوطني — مسرح ليلي",url:"https://drive.google.com/file/d/1b74IOEHwsCWajHS33nAr2tQ14R3aYFwt/view",cat:"اليوم الوطني",desc:"حفل ليلي، مسرح ضخم، شاشات LED، حشد، أضواء، عزنا بطبيعتنا"},
+  {id:"1x2xGayoCFtBeLMCgz-JmRkyUZLO7L7qc",name:"اليوم الوطني من الجو",url:"https://drive.google.com/file/d/1x2xGayoCFtBeLMCgz-JmRkyUZLO7L7qc/view",cat:"اليوم الوطني",desc:"حفل وطني من الجو ليلاً، مسرح، جبال مضاءة بالألوان"},
+  {id:"16H7s7dcqSIABIPkM-jxI0M92Qtwk4jbT",name:"اليوم الوطني — لقطة 1",url:"https://drive.google.com/file/d/16H7s7dcqSIABIPkM-jxI0M92Qtwk4jbT/view",cat:"اليوم الوطني",desc:"احتفال اليوم الوطني، حشد، فعالية"},
+  {id:"1haiwpxbS7s1RPNmsuTHug288oPPpbbmV",name:"أعلام سعودية — يوم العلم",url:"https://drive.google.com/file/d/1haiwpxbS7s1RPNmsuTHug288oPPpbbmV/view",cat:"اليوم الوطني",desc:"أعلام سعودية خضراء على شارع حائل، يوم العلم"},
+
+  // ══ أعياد ورمضان ══
+  {id:"1Q2rv4OqSLCYVGfekZN5j6MsicA7ctlVB",name:"صلاة العيد من الجو",url:"https://drive.google.com/file/d/1Q2rv4OqSLCYVGfekZN5j6MsicA7ctlVB/view",cat:"أعياد ورمضان",desc:"صلاة العيد، مصلى، حشد، جبال، درون، سيارات"},
+  {id:"1Qxmvkz_1qILK9dpSaDDcQKsgHh6w5esO",name:"موسم رمضان 2024 — ليلي",url:"https://drive.google.com/file/d/1Qxmvkz_1qILK9dpSaDDcQKsgHh6w5esO/view",cat:"أعياد ورمضان",desc:"فعالية رمضان 2024 ليلاً، درون، حشد، إضاءة، ملعب، نخيل"},
+  {id:"1jcAdwcJww3w9Q5Px-rd1PBjIiO5yarvc",name:"رمضان 2024 — مشهد",url:"https://drive.google.com/file/d/1jcAdwcJww3w9Q5Px-rd1PBjIiO5yarvc/view",cat:"أعياد ورمضان",desc:"فعالية رمضان 2024، ليلي، احتفال، ناس"},
+  {id:"1O_1-z6w7M2TLuFiLTEKOdav2Wb4LDSJl",name:"الأعياد — فعالية",url:"https://drive.google.com/file/d/1O_1-z6w7M2TLuFiLTEKOdav2Wb4LDSJl/view",cat:"أعياد ورمضان",desc:"فعالية العيد، احتفال، ناس"},
+
+  // ══ صيف حائل وفعاليات ══
+  {id:"1Wx2MA7hXSrmKhNZhSZGOkmUzvKxijf1v",name:"صيف حائل — فعالية ليلية",url:"https://drive.google.com/file/d/1Wx2MA7hXSrmKhNZhSZGOkmUzvKxijf1v/view",cat:"فعاليات وأحداث",desc:"صيف حائل، فعالية ليلية، ألوان أرجوانية، حشد، جبال، ألعاب أطفال"},
+  {id:"1Q2rv4OqSLCYVGfekZN5j6MsicA7ctlVB",name:"الأعياد — صلاة ومصلى",url:"https://drive.google.com/file/d/1Q2rv4OqSLCYVGfekZN5j6MsicA7ctlVB/view",cat:"فعاليات وأحداث",desc:"مصلى العيد من الجو، حشد كبير، جبال، درون"},
+  {id:"1ok6l8WSJdhzIEQmCnImU9QKKf2uEUh2i",name:"كأس العالم — شارع نخيل",url:"https://drive.google.com/file/d/1ok6l8WSJdhzIEQmCnImU9QKKf2uEUh2i/view",cat:"فعاليات وأحداث",desc:"كأس العالم، شارع، نخيل، بانرات أهلاً بالعالم، سيارات"},
+  {id:"1uCgB0KJyd5P55yx2DVFiE4Y2JL16o3Xx",name:"كأس العالم — شارع 2",url:"https://drive.google.com/file/d/1uCgB0KJyd5P55yx2DVFiE4Y2JL16o3Xx/view",cat:"فعاليات وأحداث",desc:"كأس العالم، شارع، نخيل، بانرات"},
+  {id:"1uNWzYLrpvSdjtEhjmtXvB-9Uxk3Nwvuc",name:"بطولة البلوت",url:"https://drive.google.com/file/d/1uNWzYLrpvSdjtEhjmtXvB-9Uxk3Nwvuc/view",cat:"فعاليات وأحداث",desc:"بطولة البلوت، لعبة، رجال، اجتماع"},
+  {id:"1g7ku38L6lMYwEnsfOWMApfROE3SjAls_",name:"جائزة بصمة",url:"https://drive.google.com/file/d/1g7ku38L6lMYwEnsfOWMApfROE3SjAls_/view",cat:"فعاليات وأحداث",desc:"جائزة بصمة، تكريم، فعالية، أشخاص"},
+
+  // ══ رياضة ══
+  {id:"1A5bGAi2xlcmnKEJLBE1z_QL_Q3vCTt2F",name:"رالي حائل 2025",url:"https://drive.google.com/file/d/1A5bGAi2xlcmnKEJLBE1z_QL_Q3vCTt2F/view",cat:"رياضة",desc:"رالي حائل 2025، سيارات سباق، رياضة"},
+  {id:"10Etqb9hh-e3eQalZCTXY5pi5HoMuEsXo",name:"رالي حائل 2025 — 2",url:"https://drive.google.com/file/d/10Etqb9hh-e3eQalZCTXY5pi5HoMuEsXo/view",cat:"رياضة",desc:"رالي حائل 2025، سيارات سباق"},
+  {id:"16ljw3xnn4KnFCME4Ac4-jQoiwS_RbcBS",name:"رالي حائل 2025 — 3",url:"https://drive.google.com/file/d/16ljw3xnn4KnFCME4Ac4-jQoiwS_RbcBS/view",cat:"رياضة",desc:"رالي حائل 2025، سيارات سباق"},
+  {id:"1eDG04_72NSycH7s7nfNHstCuNFr4BCir",name:"بطولة الخيل",url:"https://drive.google.com/file/d/1eDG04_72NSycH7s7nfNHstCuNFr4BCir/view",cat:"رياضة",desc:"بطولة الخيل، خيول، رياضة فروسية"},
+  {id:"1WD4cdKVEBr49Kw3V51gS5alCy1LMAmPH",name:"بطولة الخيل — 2",url:"https://drive.google.com/file/d/1WD4cdKVEBr49Kw3V51gS5alCy1LMAmPH/view",cat:"رياضة",desc:"بطولة الخيل، خيول، فروسية"},
+
+  // ══ زيارات ومسؤولون ══
+  {id:"1GRDPzdYCCIrCdopWBrkYA2k-YmvUMuAI",name:"زيارة وزير السياحة",url:"https://drive.google.com/file/d/1GRDPzdYCCIrCdopWBrkYA2k-YmvUMuAI/view",cat:"زيارات ومسؤولون",desc:"زيارة مسؤولين، وزير السياحة، نائب الأمير، لقاء، اجتماع"},
+  {id:"193x5xAB2RWsitHxgsAgb8rYYvZGbstC8",name:"زيارة نائب الأمير",url:"https://drive.google.com/file/d/193x5xAB2RWsitHxgsAgb8rYYvZGbstC8/view",cat:"زيارات ومسؤولون",desc:"زيارة مسؤولين، نائب الأمير، اجتماع، لقاء رسمي"},
+  {id:"1c3NWzkpUGfj2GM2QbMTe1lJh-A5kN9tv",name:"زيارة مسؤولين — 3",url:"https://drive.google.com/file/d/1c3NWzkpUGfj2GM2QbMTe1lJh-A5kN9tv/view",cat:"زيارات ومسؤولون",desc:"زيارة مسؤولين، لقاء رسمي"},
+
+  // ══ بيئة وطبيعة ══
+  {id:"1MdVHg6WYNzcZ3D3R9QwlBOA8b2AMVbUd",name:"أسبوع البيئة — طبيعة",url:"https://drive.google.com/file/d/1MdVHg6WYNzcZ3D3R9QwlBOA8b2AMVbUd/view",cat:"بيئة وطبيعة",desc:"أسبوع البيئة، أشجار، خضرة، نباتات، تشجير"},
+  {id:"1Ej_-RxgYVW9Cl4ukF6VbQt8YM77-irwQ",name:"أسبوع البيئة — 2",url:"https://drive.google.com/file/d/1Ej_-RxgYVW9Cl4ukF6VbQt8YM77-irwQ/view",cat:"بيئة وطبيعة",desc:"أسبوع البيئة، أشجار، تشجير، زراعة"},
+  {id:"1gmlelK81H3NxJCA3iZRRLzNG7gV59T4N",name:"مبادرة مآوي البرد — أمانة حائل",url:"https://drive.google.com/file/d/1gmlelK81H3NxJCA3iZRRLzNG7gV59T4N/view",cat:"بيئة وطبيعة",desc:"إنفوغرافيك، مبادرة مآوي البرد للقطط والطيور، بيئة، رعاية الحيوانات"},
+
+  // ══ جماليات المدينة ══
+  {id:"1lcJCjVpEaTzScynNFHUWzQxgV2BAJDJq",name:"جبال حائل — جماليات شتاء",url:"https://drive.google.com/file/d/1lcJCjVpEaTzScynNFHUWzQxgV2BAJDJq/view",cat:"جماليات المدينة",desc:"جبال حائل، جماليات الشتاء، مناظر طبيعية"},
+  {id:"1xDtWfT-L_CdjP_0dGd6jX9Y-kCqc4zce",name:"جبال حائل 2",url:"https://drive.google.com/file/d/1xDtWfT-L_CdjP_0dGd6jX9Y-kCqc4zce/view",cat:"جماليات المدينة",desc:"جبال حائل، مناظر طبيعية، جماليات"},
+  {id:"11N5hzaix75B7jK0rZTK4Gkcd9TwjhFap",name:"غروب الشمس على حائل",url:"https://drive.google.com/file/d/11N5hzaix75B7jK0rZTK4Gkcd9TwjhFap/view",cat:"جماليات المدينة",desc:"غروب الشمس، سماء برتقالية، جبال، مشهد بانورامي لحائل"},
+  {id:"1sPaUX4maPh43_m-2tCR24XjEpk-50NDj",name:"حائل ليلاً — درون",url:"https://drive.google.com/file/d/1sPaUX4maPh43_m-2tCR24XjEpk-50NDj/view",cat:"جماليات المدينة",desc:"حائل ليلاً من الجو، ملاعب مضاءة، شوارع، جبال"},
+  {id:"1H9Q89rUFuBn3VZHEXlYh3Fhurx2iCjjv",name:"جبال عجا — جماليات",url:"https://drive.google.com/file/d/1H9Q89rUFuBn3VZHEXlYh3Fhurx2iCjjv/view",cat:"جماليات المدينة",desc:"جبال عجا، مضيئة ليلاً، جماليات، أشخاص"},
+  {id:"183NlLrqkrM0aCzAzk-2Js0TZrkk9qH9Z",name:"نافورة وجبال",url:"https://drive.google.com/file/d/183NlLrqkrM0aCzAzk-2Js0TZrkk9qH9Z/view",cat:"جماليات المدينة",desc:"نافورة، تمثال، جبال، سماء زرقاء، جمال المدينة"},
+];
+
+// ══ فئات مع أيقونات ══
+const CATS = [
+  {key:"حدائق وممشى",   icon:"🌳"},
+  {key:"تصوير جوي",    icon:"🚁"},
+  {key:"أمطار وطقس",   icon:"🌧"},
+  {key:"عمال وتشجير",  icon:"👷"},
+  {key:"يوم التأسيس",  icon:"🎉"},
+  {key:"اليوم الوطني", icon:"🇸🇦"},
+  {key:"أعياد ورمضان", icon:"🌙"},
+  {key:"فعاليات وأحداث",icon:"🎪"},
+  {key:"رياضة",        icon:"⚽"},
+  {key:"زيارات ومسؤولون",icon:"🤝"},
+  {key:"بيئة وطبيعة",  icon:"🌿"},
+  {key:"جماليات المدينة",icon:"🏙"},
+];
+
+let activeCAT = null;
+
+// بناء أزرار الفئات
+const wrap = document.getElementById('cats-wrap');
+CATS.forEach(c=>{
+  const b = document.createElement('button');
+  b.className='cat'; b.textContent=c.icon+' '+c.key;
+  b.onclick=()=>filterByCat(c.key, b);
+  wrap.appendChild(b);
+});
+
+function filterByCat(cat, btn){
+  // toggle
+  if(activeCAT === cat){ activeCAT=null; document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on')); showAll(); return; }
+  activeCAT = cat;
+  document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('sq').value='';
+  const res = INDEX.filter(img=>img.cat===cat);
+  lastRenderContext = {type:'category', list:res, label:`📂 ${cat}`, isCat:true};
+  render(res, `📂 ${cat}`, true);
+  showSortControl();
+}
+
+// ══════════════════════════════════════════
+// 🔀 Sort system — persistent preference via localStorage
+// ══════════════════════════════════════════
+const SORT_KEY = 'hail_sort_preference_v1';
+const SORT_MODES = {
+  'relevance':        {label:'الأكثر صلة', icon:'✨'},
+  'newest':           {label:'الأحدث',     icon:'🆕'},
+  'category':         {label:'حسب الفئة',  icon:'📂'},
+  'alphabetical':     {label:'أبجدي ↑',    icon:'🔤'},
+  'alphabetical-desc':{label:'أبجدي ↓',    icon:'🔤'},
+};
+
+// Remembers the last render so sort can re-apply without re-running search
+let lastRenderContext = null; // {type:'smart'|'category'|'all', ...}
+
+function loadSortPref(){
+  try {
+    const v = localStorage.getItem(SORT_KEY);
+    return (v && SORT_MODES[v]) ? v : 'relevance';
+  } catch(e){ return 'relevance'; }
+}
+
+function saveSortPref(mode){
+  try { localStorage.setItem(SORT_KEY, mode); } catch(e){}
+}
+
+// Apply sort to a list of items. Items can be plain images OR scored objects {img, score, matchedTokens}
+function applySort(items, mode, isScored){
+  const arr = items.slice();
+  const getImg = (x)=> isScored ? x.img : x;
+
+  // Extract year from description for "newest" sort (e.g. "2025", "2024")
+  const extractYear = (img)=>{
+    const text = `${img.name} ${img.desc}`;
+    const match = text.match(/20\d{2}/);
+    return match ? parseInt(match[0],10) : 0;
+  };
+
+  // Category order based on the CATS array definition (first=newest/most relevant)
+  const catOrder = {};
+  CATS.forEach((c,i)=>{ catOrder[c.key] = i; });
+
+  switch(mode){
+    case 'newest':
+      arr.sort((a,b)=>{
+        const ya = extractYear(getImg(a));
+        const yb = extractYear(getImg(b));
+        if(yb !== ya) return yb - ya;
+        // Secondary: keep original order / score
+        return 0;
+      });
+      break;
+    case 'category':
+      arr.sort((a,b)=>{
+        const ia = catOrder[getImg(a).cat] ?? 999;
+        const ib = catOrder[getImg(b).cat] ?? 999;
+        if(ia !== ib) return ia - ib;
+        return getImg(a).name.localeCompare(getImg(b).name, 'ar');
+      });
+      break;
+    case 'alphabetical':
+      arr.sort((a,b)=> getImg(a).name.localeCompare(getImg(b).name, 'ar'));
+      break;
+    case 'alphabetical-desc':
+      arr.sort((a,b)=> getImg(b).name.localeCompare(getImg(a).name, 'ar'));
+      break;
+    case 'relevance':
+    default:
+      // Keep original order (scored = already sorted by relevance; category = no change)
+      break;
+  }
+  return arr;
+}
+
+function showSortControl(){
+  const el = document.getElementById('sort-control');
+  const sel = document.getElementById('sort-select');
+  const pref = loadSortPref();
+  sel.value = pref;
+  el.classList.remove('hidden');
+  updateSortIndicator(pref);
+}
+
+function hideSortControl(){
+  const el = document.getElementById('sort-control');
+  if(el) el.classList.add('hidden');
+}
+
+function updateSortIndicator(mode){
+  const ind = document.getElementById('sort-indicator');
+  if(!ind) return;
+  const m = SORT_MODES[mode];
+  if(!m){ ind.innerHTML=''; return; }
+  ind.innerHTML = `${m.icon} مرتّبة: <strong>${m.label}</strong> — محفوظ تلقائياً 💾`;
+}
+
+function applySortAndRerender(){
+  const sel = document.getElementById('sort-select');
+  const mode = sel.value;
+  saveSortPref(mode);
+  updateSortIndicator(mode);
+
+  if(!lastRenderContext) return;
+
+  if(lastRenderContext.type === 'smart'){
+    // Re-sort scored results
+    const sorted = applySort(lastRenderContext.scored, mode, true);
+    rebuildSmartGrid(sorted, lastRenderContext.query, lastRenderContext.parsedTokens, mode);
+  } else if(lastRenderContext.type === 'category'){
+    const sorted = applySort(lastRenderContext.list, mode, false);
+    rebuildStandardGrid(sorted, lastRenderContext.label, lastRenderContext.isCat, mode);
+  }
+}
+
+function rebuildStandardGrid(list, label, isCat, sortMode){
+  const rh = document.getElementById('rh');
+  const grid = document.getElementById('grid');
+  currentList = list;
+
+  const sortInfo = sortMode && sortMode !== 'relevance'
+    ? ` <span style="color:var(--muted);font-size:11px">— ${SORT_MODES[sortMode].icon} ${SORT_MODES[sortMode].label}</span>`
+    : '';
+
+  rh.style.display='flex';
+  rh.innerHTML=`<span>عرض <strong>${list.length} صورة</strong> — ${label}${sortInfo}</span>
+    <span style="font-size:11px;color:var(--muted)">اضغط على أي صورة لعرضها بالحجم الكامل</span>`;
+
+  let html='';
+  list.forEach((img,i)=>{ html+=cardHTML(img, i); });
+  grid.innerHTML=html;
+}
+
+function rebuildSmartGrid(scored, query, parsedTokens, sortMode){
+  const rh = document.getElementById('rh');
+  const grid = document.getElementById('grid');
+  currentList = scored.map(s=>s.img);
+
+  // Build colored concept badges in the banner — each parsed token gets its concept color
+  const termBadges = parsedTokens.map(t=>{
+    const concept = classifyToken(t.original);
+    const g = CONCEPT_GROUPS[concept];
+    const style = g
+      ? `background:${hexToRgba(g.color, 0.35)};border:1px solid ${g.color};color:var(--primary)`
+      : '';
+    const icon = g ? g.icon + ' ' : '';
+    return `<span class="sb-term" style="${style}">${icon}${escapeHtml(t.original)}</span>`;
+  }).join('');
+
+  const maxScore = scored.reduce((m,s)=>Math.max(m,s.score),1);
+
+  const sortInfo = sortMode && sortMode !== 'relevance'
+    ? ` · ${SORT_MODES[sortMode].icon} ${SORT_MODES[sortMode].label}`
+    : ' · مرتبة حسب الصلة 📊';
+
+  const bannerHtml = `<div class="smart-banner" style="grid-column:1/-1">
+    <div class="sb-title">🤖 فهم البحث الذكي — "${escapeHtml(query)}"</div>
+    <div style="font-size:12px;color:var(--muted)">
+      تم استخراج ${parsedTokens.length} مفهوم رئيسي والبحث باستخدام المرادفات ودرجات التطابق:
+    </div>
+    <div class="sb-terms">${termBadges}</div>
+  </div>`;
+
+  // Gather all matched tokens across all results for the legend
+  const allMatchedTokens = [];
+  scored.forEach(s => s.matchedTokens.forEach(t => allMatchedTokens.push(t)));
+  // Also include parsed tokens so legend covers even tokens that matched via synonyms only
+  parsedTokens.forEach(t => allMatchedTokens.push(t.original));
+  const legendHtml = `<div style="grid-column:1/-1">${buildConceptLegend(allMatchedTokens)}</div>`;
+
+  rh.style.display='flex';
+  rh.innerHTML=`<span>عرض <strong>${scored.length} نتيجة</strong>${sortInfo}</span>
+    <span style="font-size:11px;color:var(--muted)">اضغط على أي صورة لعرضها</span>`;
+
+  let html = bannerHtml + legendHtml;
+  scored.forEach((s, i)=>{
+    const pct = Math.round((s.score / maxScore) * 100);
+    html += smartCardHTML(s.img, i, pct, s.matchedTokens);
+  });
+  grid.innerHTML = html;
+}
+
+// ══════════════════════════════════════════
+// 🤖 Smart Natural-Language Search Engine
+// - Arabic synonyms dictionary
+// - Stopword removal
+// - Stem normalization (prefixes/suffixes)
+// - TF-IDF style weighted scoring
+// - Semantic group matching (time, color, people, nature...)
+// ══════════════════════════════════════════
+
+// Arabic stopwords to strip from queries
+const STOPWORDS = new Set([
+  'في','من','إلى','على','عن','مع','و','أو','ثم','لا','نعم','هذا','هذه','ذلك',
+  'تلك','التي','الذي','اللذان','اللتان','هو','هي','هم','هن','أنا','نحن','أنت',
+  'صور','صورة','لقطة','لقطات','مشهد','مشاهد','أريد','أبحث','عن','ال','بال','كل',
+  'بعض','جدا','جداً','عند','قبل','بعد','حول','خلال','بين','ضد','فوق','تحت',
+  'داخل','خارج','يوجد','يكون','كان','يا','ها','ما','أي','أية','الذين','اللذين'
+]);
+
+// Semantic synonyms & related terms — each key maps to a set of equivalent meanings
+const SYNONYMS = {
+  // Time of day
+  'ليلاً': ['ليلي','ليلية','ليل','مساء','مسائي','مساءً','عتمة','إضاءة'],
+  'ليل': ['ليلاً','ليلي','ليلية','مساء','مسائي'],
+  'ليلية': ['ليلاً','ليلي','ليل','مساء','مسائي'],
+  'نهار': ['نهاراً','نهاري','صباح','صباحاً','ضوء'],
+  'نهاراً': ['نهار','نهاري','صباح'],
+  'غروب': ['مغرب','مغيب','أصفر','برتقالي','شفق','شروق'],
+  'مغرب': ['غروب','مغيب','شفق'],
+  'شروق': ['غروب','فجر','صباح'],
+
+  // Weather
+  'أمطار': ['مطر','ممطر','مطرية','غيوم','سحاب','طقس'],
+  'مطر': ['أمطار','ممطر','غيوم','سحاب'],
+  'غيوم': ['سحاب','سحب','أمطار','مطر','ضبابي','غائم'],
+  'ضباب': ['غيوم','غائم','ضبابي'],
+
+  // Nature & landscape
+  'حدائق': ['حديقة','متنزه','منتزه','بستان','خضرة','ممشى','عشب','نجيلة'],
+  'حديقة': ['حدائق','متنزه','منتزه','بستان','عشب'],
+  'ممشى': ['مشاة','حديقة','متنزه','ممرات'],
+  'جبال': ['جبل','عجا','صخور','صخرية','مرتفعات'],
+  'جبل': ['جبال','عجا','صخور','مرتفع'],
+  'صحراء': ['رمل','رمال','برية','صحراوي'],
+  'أشجار': ['شجرة','نخيل','نخلة','خضرة','غابة'],
+  'نخيل': ['نخلة','أشجار','شجرة'],
+  'زهور': ['زهرة','ورود','ورد','أزهار','نباتات','ملونة'],
+  'أزهار': ['زهور','زهرة','ورود','ورد','ملونة'],
+  'ورود': ['زهور','أزهار','زهرة','ورد'],
+
+  // People
+  'أطفال': ['طفل','طفلة','أولاد','صغار','عائلة','أسر'],
+  'طفل': ['أطفال','طفلة','أولاد','صغار'],
+  'عائلة': ['أسرة','أسر','عائلات','أهل','أطفال','أب','أم'],
+  'أسرة': ['عائلة','أسر','عائلات','أهل'],
+  'عمال': ['عامل','موظفين','موظفون','مشتغلين','يعملون'],
+  'عامل': ['عمال','موظف','مشتغل'],
+  'حشد': ['جمهور','ناس','زوار','حضور','تجمع','أشخاص'],
+  'جمهور': ['حشد','ناس','حضور','زوار'],
+  'مسؤولين': ['مسؤول','وزير','نائب','أمير','قادة','مسؤولون'],
+  'وزير': ['مسؤول','نائب','مسؤولين'],
+  'زوجان': ['زوجين','رجل','امرأة','ثنائي'],
+
+  // Activities
+  'احتفال': ['احتفالات','فعالية','فعاليات','مناسبة','حفل','حفلة','عيد','تأسيس','وطني'],
+  'احتفالات': ['احتفال','فعاليات','حفل','حفلات','عيد'],
+  'فعالية': ['احتفال','مناسبة','حفل','فعاليات'],
+  'حفل': ['احتفال','مناسبة','فعالية','حفلة'],
+  'يزرعون': ['زراعة','يزرع','تشجير','غرس','نبات'],
+  'تشجير': ['زراعة','يزرع','يزرعون','غرس','نباتات','أشجار'],
+  'زراعة': ['تشجير','يزرع','يزرعون','غرس'],
+  'يمشون': ['ممشى','مشاة','نزهة','تمشي'],
+  'رياضة': ['رياضي','ملعب','كرة','سباق','رالي','خيل','فروسية','بطولة'],
+  'رالي': ['سباق','سيارات','رياضة'],
+  'كرة': ['ملعب','رياضة','قدم'],
+  'خيل': ['خيول','فروسية','حصان','بطولة'],
+  'سباق': ['رالي','سيارات','رياضة'],
+
+  // Colors & aesthetic
+  'ملونة': ['ألوان','ملون','زاهية','زاهي','أحمر','أصفر','أخضر','أزرق','أرجواني','برتقالي'],
+  'ملون': ['ملونة','ألوان','زاهي','زاهية'],
+  'ألوان': ['ملونة','ملون','زاهية'],
+  'أضواء': ['إضاءة','ضوء','مضيء','مضاءة','مصابيح','نور'],
+  'إضاءة': ['أضواء','ضوء','مضيء','مضاءة'],
+  'مضاءة': ['إضاءة','أضواء','مضيء','نور'],
+
+  // Urban
+  'شارع': ['شوارع','طريق','طرق','دوار'],
+  'شوارع': ['شارع','طرق','طريق'],
+  'دوار': ['شارع','طريق','ميدان'],
+  'مباني': ['مبنى','عمارات','منازل','سكن','مدينة'],
+  'مدينة': ['مباني','شوارع','حائل','حضرية'],
+
+  // Drone / aerial
+  'جوي': ['جوية','درون','طائر','فوق','علوي','سماء','من الجو','تصوير جوي'],
+  'درون': ['جوي','جوية','طائر','تصوير جوي'],
+  'تصوير جوي': ['درون','جوي','جوية'],
+
+  // Culture / religion
+  'مسجد': ['جامع','صلاة','مصلى','ديني'],
+  'صلاة': ['مسجد','مصلى','عيد','ديني'],
+  'تراثي': ['تراث','ثقافي','قديم','فعالية تراثية'],
+  'تراث': ['تراثي','ثقافي','قديم'],
+  'علم': ['أعلام','سعودية','وطني','يوم العلم'],
+  'أعلام': ['علم','سعودية','وطني'],
+
+  // Specific events (already categorized but helpful for NL)
+  'تأسيس': ['مؤسس','احتفال','وطني','بالونات','2025','2024'],
+  'وطني': ['سعودية','اليوم الوطني','تأسيس','عزنا'],
+  'رمضان': ['شهر','صيام','أعياد','فوانيس'],
+  'عيد': ['أعياد','احتفال','صلاة العيد','فطر','أضحى','رمضان'],
+  'صيف': ['صيفي','حر','فعالية'],
+
+  // Environment
+  'بيئة': ['طبيعة','تشجير','أشجار','حيوانات','نباتات'],
+  'طبيعة': ['بيئة','مناظر','جبال','خضرة','جماليات'],
+  'حيوانات': ['قطط','طيور','بيئة','حيوان'],
+};
+
+// Normalize Arabic text: remove diacritics, unify alef/ya, lowercase
+function normalizeArabic(text){
+  return text
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'') // remove tashkeel + tatweel
+    .replace(/[إأآا]/g,'ا')
+    .replace(/ى/g,'ي')
+    .replace(/ة/g,'ه')
+    .replace(/ؤ/g,'و')
+    .replace(/ئ/g,'ي')
+    .replace(/[^\u0600-\u06FF\w\s]/g,' ') // keep Arabic + latin + digits
+    .replace(/\s+/g,' ')
+    .trim();
+}
+
+// Strip common Arabic prefixes/suffixes for lightweight stemming
+function lightStem(word){
+  let w = word;
+  // Common prefixes
+  const prefixes = ['ال','بال','وال','فال','كال','لل','و','ف','ب','ل','ك','س'];
+  for(const p of prefixes){
+    if(w.length > p.length + 2 && w.startsWith(p)){
+      w = w.slice(p.length);
+      break;
+    }
+  }
+  // Common suffixes
+  const suffixes = ['ون','ين','ات','ها','هم','هن','كم','كن','نا','ني','ية','ي','ه','ك','ن','ت'];
+  for(const s of suffixes){
+    if(w.length > s.length + 2 && w.endsWith(s)){
+      w = w.slice(0, -s.length);
+      break;
+    }
+  }
+  return w;
+}
+
+// Expand a query token with all its synonyms
+function expandToken(token){
+  const normalized = normalizeArabic(token);
+  const expansions = new Set([normalized]);
+
+  // Direct synonyms lookup (both original and normalized)
+  Object.entries(SYNONYMS).forEach(([key, vals])=>{
+    const normKey = normalizeArabic(key);
+    const normVals = vals.map(normalizeArabic);
+
+    if(normKey === normalized || normVals.includes(normalized)){
+      expansions.add(normKey);
+      normVals.forEach(v=>expansions.add(v));
+    }
+  });
+
+  // Add stem variant
+  const stem = lightStem(normalized);
+  if(stem.length >= 3) expansions.add(stem);
+
+  return Array.from(expansions);
+}
+
+// Parse query into meaningful tokens with their expansions
+function parseSmartQuery(query){
+  const normalized = normalizeArabic(query);
+  const rawTokens = normalized.split(/\s+/).filter(t => t.length >= 2);
+  const meaningfulTokens = rawTokens.filter(t => !STOPWORDS.has(t));
+
+  // If everything was a stopword, fall back to raw tokens
+  const tokens = meaningfulTokens.length > 0 ? meaningfulTokens : rawTokens;
+
+  return tokens.map(token => ({
+    original: token,
+    expansions: expandToken(token)
+  }));
+}
+
+// Score a single image against parsed query tokens
+function scoreImage(img, parsedTokens){
+  const haystackName = normalizeArabic(img.name);
+  const haystackDesc = normalizeArabic(img.desc);
+  const haystackCat  = normalizeArabic(img.cat);
+  const haystackAll  = `${haystackName} ${haystackDesc} ${haystackCat}`;
+
+  let score = 0;
+  const matchedTokens = [];
+
+  parsedTokens.forEach(({original, expansions})=>{
+    let tokenMatched = false;
+    let tokenScore = 0;
+
+    expansions.forEach(exp=>{
+      if(!exp || exp.length < 2) return;
+
+      // Weighted scoring:
+      // Category match = 5 pts, Name match = 4 pts, Description match = 2 pts
+      // Exact term (original) gets bonus +2
+      const isOriginal = exp === original;
+
+      if(haystackCat.includes(exp)){
+        tokenScore = Math.max(tokenScore, isOriginal ? 7 : 5);
+        tokenMatched = true;
+      }
+      if(haystackName.includes(exp)){
+        tokenScore = Math.max(tokenScore, isOriginal ? 6 : 4);
+        tokenMatched = true;
+      }
+      if(haystackDesc.includes(exp)){
+        tokenScore = Math.max(tokenScore, isOriginal ? 4 : 2);
+        tokenMatched = true;
+      }
+    });
+
+    if(tokenMatched){
+      score += tokenScore;
+      matchedTokens.push(original);
+    }
+  });
+
+  // Bonus: if ALL tokens matched, boost by 50% — rewards precise queries
+  if(matchedTokens.length === parsedTokens.length && parsedTokens.length > 1){
+    score = Math.round(score * 1.5);
+  }
+
+  return {score, matchedTokens};
+}
+
+// Main smart search entry point
+function smartSearch(query){
+  const parsedTokens = parseSmartQuery(query);
+  if(parsedTokens.length === 0) return {results:[], parsedTokens:[]};
+
+  const scored = INDEX.map(img=>{
+    const {score, matchedTokens} = scoreImage(img, parsedTokens);
+    return {img, score, matchedTokens};
+  }).filter(item => item.score > 0);
+
+  // Sort by score descending, then by number of matched tokens
+  scored.sort((a,b)=>{
+    if(b.score !== a.score) return b.score - a.score;
+    return b.matchedTokens.length - a.matchedTokens.length;
+  });
+
+  return {results: scored, parsedTokens};
+}
+
+function quickSearch(text){
+  document.getElementById('sq').value = text;
+  hideAutocomplete();
+  doSearch();
+}
+
+function doSearch(){
+  const q = document.getElementById('sq').value.trim();
+  if(!q){ showAll(); return; }
+  activeCAT=null; document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on'));
+  if(q.length < 2) return;
+
+  const {results, parsedTokens} = smartSearch(q);
+  renderSmartResults(results, q, parsedTokens);
+
+  // Save to history only on explicit search (button / Enter / select from dropdown)
+  // — handled in onSearchKeydown + quickSearch + sbtn click, NOT on every keystroke
+}
+
+// ══════════════════════════════════════════
+// 🔮 Autocomplete — popular terms + search history
+// ══════════════════════════════════════════
+const HISTORY_KEY = 'hail_search_history_v1';
+const HISTORY_MAX = 8;
+
+// Popular/common search terms — curated from content + categories + common NL queries
+const POPULAR_TERMS = [
+  {text:'حدائق ليلية', icon:'🌃', cat:'مشهد'},
+  {text:'تصوير جوي', icon:'🚁', cat:'فئة'},
+  {text:'يوم التأسيس', icon:'🎉', cat:'فئة'},
+  {text:'اليوم الوطني', icon:'🇸🇦', cat:'فئة'},
+  {text:'أمطار وغيوم', icon:'🌧', cat:'طقس'},
+  {text:'جبال عند الغروب', icon:'🌄', cat:'مشهد'},
+  {text:'عمال يزرعون', icon:'👷', cat:'نشاط'},
+  {text:'رالي حائل', icon:'🏎', cat:'رياضة'},
+  {text:'أطفال في الحديقة', icon:'👶', cat:'ناس'},
+  {text:'احتفالات ملونة', icon:'🎊', cat:'مناسبة'},
+  {text:'ألعاب نارية', icon:'🎆', cat:'مناسبة'},
+  {text:'تشجير وزهور', icon:'🌺', cat:'بيئة'},
+  {text:'ممشى ليلي', icon:'🚶', cat:'مكان'},
+  {text:'نافورة وجبال', icon:'⛲', cat:'جمال'},
+  {text:'غروب الشمس', icon:'🌅', cat:'طقس'},
+  {text:'فعالية تراثية', icon:'🏛', cat:'ثقافة'},
+  {text:'زيارة مسؤولين', icon:'🤝', cat:'رسمي'},
+  {text:'مسجد وصلاة', icon:'🕌', cat:'ديني'},
+  {text:'رمضان', icon:'🌙', cat:'فئة'},
+  {text:'كأس العالم', icon:'⚽', cat:'رياضة'},
+  {text:'بطولة الخيل', icon:'🐎', cat:'رياضة'},
+  {text:'أعلام سعودية', icon:'🇸🇦', cat:'وطني'},
+];
+
+// Search history stored in localStorage
+function loadHistory(){
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch(e){ return []; }
+}
+
+function saveHistory(history){
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, HISTORY_MAX)));
+  } catch(e){ /* storage full or unavailable */ }
+}
+
+function addToHistory(query){
+  const q = query.trim();
+  if(!q || q.length < 2) return;
+  let history = loadHistory();
+  // Remove duplicates (case-insensitive)
+  history = history.filter(item => item.text.toLowerCase() !== q.toLowerCase());
+  // Add to front
+  history.unshift({text: q, timestamp: Date.now()});
+  saveHistory(history);
+}
+
+function removeFromHistory(query, e){
+  if(e){ e.stopPropagation(); e.preventDefault(); }
+  let history = loadHistory();
+  history = history.filter(item => item.text !== query);
+  saveHistory(history);
+  renderAutocomplete(document.getElementById('sq').value); // refresh
+}
+
+function clearAllHistory(e){
+  if(e){ e.stopPropagation(); e.preventDefault(); }
+  saveHistory([]);
+  renderAutocomplete(document.getElementById('sq').value);
+}
+
+// Highlight matching substring in suggestion
+function highlightMatch(text, query){
+  if(!query || query.length < 1) return escapeHtml(text);
+  const normalizedText = normalizeArabic(text);
+  const normalizedQuery = normalizeArabic(query);
+  const idx = normalizedText.indexOf(normalizedQuery);
+  if(idx < 0) return escapeHtml(text);
+  // Use original text indices (approximation since normalization may slightly shift)
+  const before = text.slice(0, idx);
+  const match  = text.slice(idx, idx + query.length);
+  const after  = text.slice(idx + query.length);
+  return `${escapeHtml(before)}<mark>${escapeHtml(match)}</mark>${escapeHtml(after)}`;
+}
+
+let acSelectedIdx = -1;
+let acCurrentItems = []; // flat list of selectable items with their query text
+
+function renderAutocomplete(queryRaw){
+  const ac = document.getElementById('autocomplete');
+  const query = (queryRaw || '').trim();
+  const qLower = normalizeArabic(query);
+  const history = loadHistory();
+  acCurrentItems = [];
+  acSelectedIdx = -1;
+
+  let html = '';
+
+  // ── Section 1: History (filtered by current query)
+  const filteredHistory = query
+    ? history.filter(h => normalizeArabic(h.text).includes(qLower))
+    : history;
+
+  if(filteredHistory.length > 0){
+    html += `<div class="ac-section">
+      <span>🕒 بحثك السابق</span>
+      <button class="ac-section-clear" onclick="clearAllHistory(event)">مسح الكل</button>
+    </div>`;
+    filteredHistory.forEach(item=>{
+      const idx = acCurrentItems.length;
+      acCurrentItems.push(item.text);
+      html += `<div class="ac-item" data-idx="${idx}" onclick="quickSearch('${escapeAttr(item.text)}')">
+        <div class="ac-icon">🕒</div>
+        <div class="ac-text">
+          <div class="ac-main">${highlightMatch(item.text, query)}</div>
+          <div class="ac-meta">${formatTimeAgo(item.timestamp)}</div>
+        </div>
+        <button class="ac-remove" onclick="removeFromHistory('${escapeAttr(item.text)}', event)" title="حذف">✕</button>
+      </div>`;
+    });
+  }
+
+  // ── Section 2: Popular terms (filtered by current query + counts)
+  const filteredPopular = (query
+    ? POPULAR_TERMS.filter(t => normalizeArabic(t.text).includes(qLower))
+    : POPULAR_TERMS
+  ).map(term=>{
+    // Count actual matches in INDEX for this term
+    const {results} = smartSearch(term.text);
+    return {...term, count: results.length};
+  }).filter(t => t.count > 0)
+    .sort((a,b)=>b.count - a.count)
+    .slice(0, query ? 10 : 8);
+
+  if(filteredPopular.length > 0){
+    html += `<div class="ac-section"><span>${query ? '💡 اقتراحات مطابقة' : '🔥 الأكثر شيوعاً'}</span></div>`;
+    filteredPopular.forEach(term=>{
+      const idx = acCurrentItems.length;
+      acCurrentItems.push(term.text);
+      html += `<div class="ac-item" data-idx="${idx}" onclick="quickSearch('${escapeAttr(term.text)}')">
+        <div class="ac-icon">${term.icon}</div>
+        <div class="ac-text">
+          <div class="ac-main">${highlightMatch(term.text, query)}</div>
+          <div class="ac-meta"><span>${term.cat}</span></div>
+        </div>
+        <span class="ac-count">${term.count}</span>
+      </div>`;
+    });
+  }
+
+  // ── Section 3: Category matches (when user types)
+  if(query && query.length >= 2){
+    const matchingCats = CATS.filter(c => normalizeArabic(c.key).includes(qLower));
+    if(matchingCats.length > 0){
+      html += `<div class="ac-section"><span>📂 فئات</span></div>`;
+      matchingCats.forEach(c=>{
+        const count = INDEX.filter(img => img.cat === c.key).length;
+        const idx = acCurrentItems.length;
+        acCurrentItems.push(c.key);
+        html += `<div class="ac-item" data-idx="${idx}" onclick="jumpToCategory('${escapeAttr(c.key)}')">
+          <div class="ac-icon">${c.icon}</div>
+          <div class="ac-text">
+            <div class="ac-main">${highlightMatch(c.key, query)}</div>
+            <div class="ac-meta">تصفح كل الصور في هذه الفئة</div>
+          </div>
+          <span class="ac-count">${count}</span>
+        </div>`;
+      });
+    }
+  }
+
+  // ── Empty state
+  if(html === ''){
+    html = `<div class="ac-empty">
+      <div class="ac-empty-icon">🔍</div>
+      <div>لا توجد اقتراحات مطابقة</div>
+      <div style="margin-top:4px;font-size:10px">اضغط بحث لتجربة الاستفسار</div>
+    </div>`;
+  } else {
+    html += `<div class="ac-footer">
+      استخدم <kbd>↑</kbd><kbd>↓</kbd> للتنقل، <kbd>Enter</kbd> للاختيار، <kbd>Esc</kbd> للإغلاق
+    </div>`;
+  }
+
+  ac.innerHTML = html;
+  ac.classList.add('show');
+}
+
+function escapeAttr(s){
+  return String(s).replace(/'/g,"\\'").replace(/"/g,'&quot;');
+}
+
+function formatTimeAgo(ts){
+  if(!ts) return 'سابقاً';
+  const diff = Date.now() - ts;
+  const mins = Math.floor(diff / 60000);
+  const hours = Math.floor(diff / 3600000);
+  const days = Math.floor(diff / 86400000);
+  if(mins < 1) return 'الآن';
+  if(mins < 60) return `قبل ${mins} دقيقة`;
+  if(hours < 24) return `قبل ${hours} ساعة`;
+  if(days < 7) return `قبل ${days} يوم`;
+  return new Date(ts).toLocaleDateString('ar-SA');
+}
+
+function jumpToCategory(cat){
+  const btn = Array.from(document.querySelectorAll('.cat')).find(b => b.textContent.includes(cat));
+  if(btn){
+    hideAutocomplete();
+    document.getElementById('sq').value = '';
+    filterByCat(cat, btn);
+  }
+}
+
+function onSearchInput(){
+  const input = document.getElementById('sq');
+  const q = input.value.trim();
+  renderAutocomplete(q);
+  // Live search as user types
+  if(q){ doSearch(); } else { showAll(); }
+}
+
+function showAutocomplete(){
+  renderAutocomplete(document.getElementById('sq').value);
+}
+
+function hideAutocomplete(){
+  const ac = document.getElementById('autocomplete');
+  if(ac) ac.classList.remove('show');
+  acSelectedIdx = -1;
+}
+
+function onSearchKeydown(e){
+  const ac = document.getElementById('autocomplete');
+  const visible = ac && ac.classList.contains('show');
+
+  if(e.key === 'Escape'){
+    hideAutocomplete();
+    return;
+  }
+
+  if(e.key === 'Enter'){
+    e.preventDefault();
+    if(visible && acSelectedIdx >= 0 && acCurrentItems[acSelectedIdx]){
+      const selected = acCurrentItems[acSelectedIdx];
+      // Check if it's a category
+      const isCat = CATS.find(c => c.key === selected);
+      if(isCat){ jumpToCategory(selected); }
+      else { quickSearch(selected); }
+    } else {
+      const q = document.getElementById('sq').value.trim();
+      if(q){ addToHistory(q); doSearch(); }
+      hideAutocomplete();
+    }
+    return;
+  }
+
+  if(!visible) return;
+
+  if(e.key === 'ArrowDown'){
+    e.preventDefault();
+    acSelectedIdx = (acSelectedIdx + 1) % acCurrentItems.length;
+    updateAcSelection();
+  } else if(e.key === 'ArrowUp'){
+    e.preventDefault();
+    acSelectedIdx = acSelectedIdx <= 0 ? acCurrentItems.length - 1 : acSelectedIdx - 1;
+    updateAcSelection();
+  }
+}
+
+function updateAcSelection(){
+  const items = document.querySelectorAll('.ac-item');
+  items.forEach((el, i)=>{
+    el.classList.toggle('active', i === acSelectedIdx);
+    if(i === acSelectedIdx){
+      el.scrollIntoView({block:'nearest', behavior:'smooth'});
+    }
+  });
+}
+
+// Close autocomplete when clicking outside
+document.addEventListener('click', (e)=>{
+  const bar = document.querySelector('.search-bar');
+  if(bar && !bar.contains(e.target)){
+    hideAutocomplete();
+  }
+});
+
+// Hook: save to history when explicit search happens
+const _origDoSearch = doSearch;
+doSearch = function(){
+  const q = document.getElementById('sq').value.trim();
+  _origDoSearch();
+  // Only save if user has stopped typing (debounced) — we save on Enter/button instead
+  // Here we do a soft-save with debounce for live-typed queries that stay >1s
+  clearTimeout(doSearch._histTimer);
+  if(q.length >= 3){
+    doSearch._histTimer = setTimeout(()=>addToHistory(q), 1200);
+  }
+};
+
+function showAll(){
+  document.getElementById('status').className='status s-idle';
+  document.getElementById('status').textContent='اختر فئة أو اكتب كلمة للبحث في '+INDEX.length+' صورة';
+  document.getElementById('rh').style.display='none';
+  document.getElementById('grid').innerHTML='';
+  document.getElementById('sn-res').textContent='—';
+  hideSortControl();
+  lastRenderContext = null;
+}
+
+function render(list, label, isCat){
+  const st=document.getElementById('status');
+  const rh=document.getElementById('rh');
+  const grid=document.getElementById('grid');
+  document.getElementById('sn-res').textContent=list.length;
+
+  // Update current list for lightbox navigation
+  currentList = list;
+
+  if(list.length===0){
+    st.className='status s-err'; st.textContent='لا توجد نتائج — جرب كلمة أخرى';
+    rh.style.display='none'; grid.innerHTML=''; return;
+  }
+
+  st.className='status s-ok';
+  st.textContent=`✅ ${list.length} صورة`;
+  rh.style.display='flex';
+  rh.innerHTML=`<span>عرض <strong>${list.length} صورة</strong> — ${label}</span>
+    <span style="font-size:11px;color:var(--muted)">اضغط على أي صورة لعرضها بالحجم الكامل</span>`;
+
+  let html='';
+  list.forEach((img,i)=>{ html+=cardHTML(img, i); });
+  grid.innerHTML=html;
+}
+
+// Render smart search results with score badges and semantic banner
+function renderSmartResults(scored, query, parsedTokens){
+  const st=document.getElementById('status');
+  const grid=document.getElementById('grid');
+  document.getElementById('sn-res').textContent=scored.length;
+
+  if(scored.length === 0){
+    st.className='status s-err';
+    st.textContent=`لم يُفهم "${query}" كمعنى مطابق — جرب صياغة مختلفة`;
+    document.getElementById('rh').style.display='none';
+    hideSortControl();
+    lastRenderContext = null;
+    currentList = [];
+    grid.innerHTML=`<div style="grid-column:1/-1;padding:30px;text-align:center;color:var(--muted)">
+      <div style="font-size:40px;margin-bottom:10px">🤔</div>
+      <div style="font-weight:700;margin-bottom:6px">لا توجد نتائج لهذا البحث</div>
+      <div style="font-size:12px">حاول استخدام كلمات أخرى أو اختر أحد الاقتراحات الذكية أعلاه</div>
+    </div>`;
+    return;
+  }
+
+  st.className='status s-ok';
+  st.textContent=`✅ البحث الذكي وجد ${scored.length} صورة مطابقة`;
+
+  // Save context for re-sorting
+  lastRenderContext = {type:'smart', scored, query, parsedTokens};
+
+  // Show sort control and apply saved preference
+  showSortControl();
+  const mode = loadSortPref();
+  const sorted = applySort(scored, mode, true);
+  rebuildSmartGrid(sorted, query, parsedTokens, mode);
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function smartCardHTML(img, idx, matchPct, matchTerms){
+  const thumbUrl = `https://drive.google.com/thumbnail?id=${img.id}&sz=w400`;
+  const fallbackUrl = `https://lh3.googleusercontent.com/d/${img.id}=w400`;
+
+  // Highlight matched terms in name, desc, and cat
+  const highlightedName = highlightTerms(img.name, matchTerms);
+  const highlightedDesc = highlightTerms(img.desc, matchTerms);
+  const highlightedCat  = highlightTerms(img.cat, matchTerms);
+
+  return `<a class="card" href="#" onclick="event.preventDefault();openLightbox(${idx});return false;" style="position:relative">
+    <div class="match-score">✨ ${matchPct}%</div>
+    <div class="ph">
+      <div class="fallback">🖼</div>
+      <div class="skeleton"><div class="spinner"></div></div>
+      <img loading="lazy" decoding="async" src="${thumbUrl}" alt="${escapeHtml(img.name)}"
+           onload="this.classList.add('loaded');const s=this.parentNode.querySelector('.skeleton');if(s)s.classList.add('hidden');"
+           onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${fallbackUrl}';}else{this.style.display='none';const s=this.parentNode.querySelector('.skeleton');if(s)s.classList.add('hidden');}"/>
+    </div>
+    <div class="cinfo">
+      <div class="cname">${highlightedName}</div>
+      <div class="cdesc">${highlightedDesc}</div>
+      <span class="ccat">📁 ${highlightedCat}</span>
+    </div>
+  </a>`;
+}
+
+// ══════════════════════════════════════════
+// 🎨 Concept Classification System
+// Each matched term is classified into a semantic group, giving it a color
+// ══════════════════════════════════════════
+const CONCEPT_GROUPS = {
+  place: {
+    label: 'المكان',
+    icon: '📍',
+    color: '#ffdb64',
+    terms: ['حدائق','حديقة','ممشى','متنزه','منتزه','بستان','شارع','شوارع','دوار','مباني','مدينة','مسجد','جامع','مصلى','ملعب','ملاعب','مسرح','نافورة']
+  },
+  time: {
+    label: 'الزمان',
+    icon: '🕐',
+    color: '#86e69e',
+    terms: ['ليل','ليلاً','ليلي','ليلية','نهار','نهاراً','نهاري','صباح','صباحاً','مساء','مسائي','غروب','مغرب','مغيب','شروق','فجر','شفق','عصر','ظهر']
+  },
+  people: {
+    label: 'الأشخاص',
+    icon: '👥',
+    color: '#ffaa6e',
+    terms: ['أطفال','طفل','طفلة','أولاد','صغار','عائلة','أسرة','أسر','عائلات','أهل','أب','أم','عمال','عامل','موظفين','موظفون','حشد','جمهور','ناس','زوار','حضور','مسؤولين','مسؤول','وزير','نائب','أمير','قادة','زوجان','زوجين','رجل','امرأة','ثنائي','أشخاص']
+  },
+  nature: {
+    label: 'الطبيعة',
+    icon: '🌿',
+    color: '#a2e6ac',
+    terms: ['جبال','جبل','عجا','صخور','صخرية','مرتفعات','صحراء','رمل','رمال','برية','أشجار','شجرة','نخيل','نخلة','خضرة','غابة','زهور','زهرة','ورود','ورد','أزهار','نباتات','عشب','نجيلة','بيئة','طبيعة','حيوانات','قطط','طيور','خيل','خيول','حصان']
+  },
+  weather: {
+    label: 'الطقس',
+    icon: '🌦',
+    color: '#96c8ff',
+    terms: ['أمطار','مطر','ممطر','مطرية','غيوم','سحاب','سحب','ضبابي','غائم','ضباب','طقس','حر','شتاء','صيف']
+  },
+  event: {
+    label: 'المناسبة',
+    icon: '🎉',
+    color: '#ff9bbe',
+    terms: ['احتفال','احتفالات','فعالية','فعاليات','مناسبة','حفل','حفلة','حفلات','عيد','أعياد','تأسيس','مؤسس','وطني','رمضان','صيام','فطر','أضحى','بالونات','ألعاب نارية','عزنا']
+  },
+  color: {
+    label: 'الألوان',
+    icon: '🎨',
+    color: '#ffd280',
+    terms: ['ملونة','ملون','ألوان','زاهية','زاهي','أحمر','أصفر','أخضر','أزرق','أرجواني','برتقالي','بيضاء','أبيض','ذهبي','أضواء','إضاءة','مضيء','مضاءة','مصابيح','نور','ضوء']
+  },
+  sport: {
+    label: 'الرياضة',
+    icon: '🏆',
+    color: '#c8aaff',
+    terms: ['رياضة','رياضي','كرة','قدم','سباق','رالي','خيل','خيول','فروسية','بطولة','ملعب','ملاعب','سيارات','تدريب','بلوت']
+  },
+  culture: {
+    label: 'الثقافة والدين',
+    icon: '🕌',
+    color: '#e6be82',
+    terms: ['تراثي','تراث','ثقافي','قديم','صلاة','ديني','علم','أعلام','سعودية','تاريخ','زيارة','لقاء','اجتماع','رسمي','تكريم','جائزة']
+  },
+};
+
+// Classify a matched token into a concept key (returns 'default' if unknown)
+function classifyToken(token){
+  const normalized = normalizeArabic(token);
+  const expansions = expandToken(token);
+
+  for(const [key, group] of Object.entries(CONCEPT_GROUPS)){
+    const groupNormTerms = group.terms.map(normalizeArabic);
+    // Check direct token or any expansion matches any group term
+    for(const exp of expansions){
+      if(groupNormTerms.includes(exp)) return key;
+      // Partial match inside longer compound terms
+      for(const gt of groupNormTerms){
+        if(gt.includes(exp) || exp.includes(gt)) return key;
+      }
+    }
+  }
+  return 'default';
+}
+
+// Build a map: normalized-term-string -> concept-key
+// Each synonym of a matched token inherits the parent's classification
+function buildTermConceptMap(matchTerms){
+  const map = new Map();
+  matchTerms.forEach(token => {
+    const concept = classifyToken(token);
+    const expansions = expandToken(token);
+    expansions.forEach(exp => {
+      if(exp && exp.length >= 2 && !map.has(exp)){
+        map.set(exp, concept);
+      }
+    });
+  });
+  return map;
+}
+
+// Highlight all matched terms with per-concept colors
+function highlightTerms(originalText, matchTerms){
+  if(!matchTerms || matchTerms.length === 0) return escapeHtml(originalText);
+
+  const termConceptMap = buildTermConceptMap(matchTerms);
+  if(termConceptMap.size === 0) return escapeHtml(originalText);
+
+  const {normalized, map} = normalizeWithMap(originalText);
+
+  // Find all match ranges with their concept
+  const ranges = [];
+  termConceptMap.forEach((concept, term) => {
+    let start = 0;
+    while(start <= normalized.length - term.length){
+      const idx = normalized.indexOf(term, start);
+      if(idx < 0) break;
+      ranges.push({start: idx, end: idx + term.length, concept, termLen: term.length});
+      start = idx + 1;
+    }
+  });
+
+  if(ranges.length === 0) return escapeHtml(originalText);
+
+  // Sort by start ASC, then by length DESC (prefer longer/more-specific matches)
+  ranges.sort((a,b)=>{
+    if(a.start !== b.start) return a.start - b.start;
+    return b.termLen - a.termLen;
+  });
+
+  // Merge overlapping ranges — keep the concept of the longest/first range
+  const merged = [ranges[0]];
+  for(let i = 1; i < ranges.length; i++){
+    const last = merged[merged.length-1];
+    if(ranges[i].start < last.end){
+      // Overlapping: extend end, keep concept from the longer one already in merged
+      last.end = Math.max(last.end, ranges[i].end);
+    } else {
+      merged.push(ranges[i]);
+    }
+  }
+
+  // Map normalized ranges back to original-text indices
+  let html = '';
+  let cursor = 0;
+  merged.forEach(r => {
+    const origStart = map[r.start] !== undefined ? map[r.start] : originalText.length;
+    const origEnd   = map[r.end]   !== undefined ? map[r.end]   : originalText.length;
+    if(origStart > cursor){
+      html += escapeHtml(originalText.slice(cursor, origStart));
+    }
+    if(origEnd > origStart){
+      const cls = `c-${r.concept}`;
+      html += `<mark class="${cls}">${escapeHtml(originalText.slice(origStart, origEnd))}</mark>`;
+      cursor = origEnd;
+    }
+  });
+  if(cursor < originalText.length){
+    html += escapeHtml(originalText.slice(cursor));
+  }
+  return html;
+}
+
+// Build HTML for the concept-color legend (only for concepts actually used)
+function buildConceptLegend(matchTerms){
+  const usedConcepts = new Set();
+  matchTerms.forEach(token => usedConcepts.add(classifyToken(token)));
+  if(usedConcepts.size === 0) return '';
+
+  const items = Array.from(usedConcepts)
+    .filter(k => k !== 'default' || usedConcepts.size === 1)
+    .map(key => {
+      if(key === 'default'){
+        return `<span class="legend-item" style="background:rgba(255,219,182,0.4)">
+          <span class="legend-swatch" style="background:#ffdbb6"></span>
+          <span>❓ مفهوم عام</span>
+        </span>`;
+      }
+      const g = CONCEPT_GROUPS[key];
+      return `<span class="legend-item" style="background:${hexToRgba(g.color, 0.2)}">
+        <span class="legend-swatch" style="background:${g.color}"></span>
+        <span>${g.icon} ${g.label}</span>
+      </span>`;
+    }).join('');
+
+  return `<div class="concept-legend">
+    <span class="legend-title">🎨 مفتاح الألوان</span>
+    ${items}
+  </div>`;
+}
+
+function hexToRgba(hex, alpha){
+  const h = hex.replace('#','');
+  const r = parseInt(h.slice(0,2), 16);
+  const g = parseInt(h.slice(2,4), 16);
+  const b = parseInt(h.slice(4,6), 16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+// Normalize Arabic and keep a map: normalized-index -> original-index
+function normalizeWithMap(text){
+  const lower = text.toLowerCase();
+  let normalized = '';
+  const map = []; // map[i] = index in original text for the i-th normalized char
+
+  const replace = {
+    'إ':'ا','أ':'ا','آ':'ا','ا':'ا',
+    'ى':'ي','ة':'ه','ؤ':'و','ئ':'ي'
+  };
+  // Chars to skip (tashkeel + tatweel)
+  const skip = /[\u064B-\u0652\u0670\u0640]/;
+
+  for(let i = 0; i < lower.length; i++){
+    const ch = lower[i];
+    if(skip.test(ch)) continue;
+
+    let out;
+    if(replace[ch] !== undefined){
+      out = replace[ch];
+    } else if(/[\u0600-\u06FF\w\s]/.test(ch)){
+      out = ch;
+    } else {
+      out = ' ';
+    }
+
+    // Collapse multiple spaces like normalizeArabic does
+    if(out === ' ' && normalized.endsWith(' ')) continue;
+
+    normalized += out;
+    map.push(i);
+  }
+  // Trailing map entry for "end position"
+  map.push(text.length);
+  normalized = normalized.trim();
+  return {normalized, map};
+}
+
+// Current visible list + active index for lightbox navigation
+let currentList = [];
+let lbIndex = 0;
+
+function cardHTML(img, idx){
+  // Google Drive thumbnail — direct endpoint as primary per user requirement
+  const thumbUrl = `https://drive.google.com/thumbnail?id=${img.id}&sz=w400`;
+  const fallbackUrl = `https://lh3.googleusercontent.com/d/${img.id}=w400`;
+  return `<a class="card" href="#" onclick="event.preventDefault();openLightbox(${idx});return false;">
+    <div class="ph">
+      <div class="fallback">🖼</div>
+      <div class="skeleton"><div class="spinner"></div></div>
+      <img loading="lazy" decoding="async" src="${thumbUrl}" alt="${img.name}"
+           onload="this.classList.add('loaded');const s=this.parentNode.querySelector('.skeleton');if(s)s.classList.add('hidden');"
+           onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${fallbackUrl}';}else{this.style.display='none';const s=this.parentNode.querySelector('.skeleton');if(s)s.classList.add('hidden');}"/>
+    </div>
+    <div class="cinfo">
+      <div class="cname">${img.name}</div>
+      <div class="cdesc">${img.desc}</div>
+      <span class="ccat">📁 ${img.cat}</span>
+    </div>
+  </a>`;
+}
+
+// ══ Lightbox functions ══
+function openLightbox(idx){
+  if(!currentList.length) return;
+  lbIndex = idx;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow='hidden';
+  buildThumbStrip();
+  renderLightbox();
+}
+
+// Build thumbnail strip (once per lightbox open)
+function buildThumbStrip(){
+  const strip = document.getElementById('lb-strip');
+  let html = '';
+  currentList.forEach((img, i)=>{
+    const thumbUrl = `https://drive.google.com/thumbnail?id=${img.id}&sz=w200`;
+    const fallbackUrl = `https://lh3.googleusercontent.com/d/${img.id}=w200`;
+    html += `<div class="lb-thumb" data-idx="${i}" onclick="jumpToSlide(${i})" title="${img.name}">
+      <img loading="lazy" decoding="async" src="${thumbUrl}" alt=""
+           onload="this.classList.add('loaded')"
+           onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${fallbackUrl}';}"/>
+    </div>`;
+  });
+  strip.innerHTML = html;
+}
+
+function jumpToSlide(idx){
+  if(idx === lbIndex) return;
+  lbIndex = idx;
+  renderLightbox();
+  if(slideshowActive) restartProgress();
+}
+
+function updateActiveThumb(){
+  const strip = document.getElementById('lb-strip');
+  if(!strip) return;
+  const thumbs = strip.querySelectorAll('.lb-thumb');
+  thumbs.forEach((t, i)=>{
+    t.classList.toggle('active', i === lbIndex);
+  });
+  // Scroll active thumb into view (centered)
+  const active = thumbs[lbIndex];
+  if(active){
+    const stripRect = strip.getBoundingClientRect();
+    const thumbRect = active.getBoundingClientRect();
+    const offset = (thumbRect.left + thumbRect.width/2) - (stripRect.left + stripRect.width/2);
+    strip.scrollBy({left: offset, behavior:'smooth'});
+  }
+}
+
+function closeLightbox(){
+  stopSlideshow();
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow='';
+}
+
+function lbNav(delta){
+  if(!currentList.length) return;
+  lbIndex = (lbIndex + delta + currentList.length) % currentList.length;
+  renderLightbox();
+  // Restart progress if slideshow is active
+  if(slideshowActive) restartProgress();
+}
+
+// ══ Slideshow state ══
+const SLIDESHOW_INTERVAL = 4000; // 4 seconds
+let slideshowActive = false;
+let slideshowTimer = null;
+let progressTimer = null;
+let progressStart = 0;
+
+function toggleSlideshow(){
+  if(slideshowActive) stopSlideshow();
+  else startSlideshow();
+}
+
+function startSlideshow(){
+  if(!currentList.length) return;
+  slideshowActive = true;
+  const btn = document.getElementById('lb-play');
+  btn.classList.add('playing');
+  document.getElementById('lb-play-icon').textContent = '⏸';
+  document.getElementById('lb-play-text').textContent = 'إيقاف';
+  document.getElementById('lb-progress').classList.remove('hidden');
+  restartProgress();
+}
+
+function stopSlideshow(){
+  slideshowActive = false;
+  if(slideshowTimer){ clearTimeout(slideshowTimer); slideshowTimer=null; }
+  if(progressTimer){ clearInterval(progressTimer); progressTimer=null; }
+  const btn = document.getElementById('lb-play');
+  if(btn){
+    btn.classList.remove('playing');
+    document.getElementById('lb-play-icon').textContent = '▶';
+    document.getElementById('lb-play-text').textContent = 'عرض تلقائي';
+  }
+  const prog = document.getElementById('lb-progress');
+  if(prog) prog.classList.add('hidden');
+  const bar = document.getElementById('lb-progress-bar');
+  if(bar) bar.style.width = '0%';
+}
+
+function restartProgress(){
+  if(slideshowTimer){ clearTimeout(slideshowTimer); }
+  if(progressTimer){ clearInterval(progressTimer); }
+
+  progressStart = Date.now();
+  const bar = document.getElementById('lb-progress-bar');
+  bar.style.width = '0%';
+
+  // Progress bar tick (every 50ms for smoothness)
+  progressTimer = setInterval(()=>{
+    const elapsed = Date.now() - progressStart;
+    const pct = Math.min(100, (elapsed / SLIDESHOW_INTERVAL) * 100);
+    bar.style.width = pct + '%';
+    if(pct >= 100){ clearInterval(progressTimer); progressTimer=null; }
+  }, 50);
+
+  // Advance to next slide after interval
+  slideshowTimer = setTimeout(()=>{
+    if(slideshowActive){
+      lbIndex = (lbIndex + 1) % currentList.length;
+      renderLightbox();
+      restartProgress();
+    }
+  }, SLIDESHOW_INTERVAL);
+}
+
+function renderLightbox(){
+  const img = currentList[lbIndex];
+  if(!img) return;
+  const imgEl = document.getElementById('lb-img');
+  const spinner = document.getElementById('lb-spinner');
+  const fullUrl = `https://drive.google.com/thumbnail?id=${img.id}&sz=w1600`;
+  const fallbackUrl = `https://lh3.googleusercontent.com/d/${img.id}=w1600`;
+
+  // Reset
+  imgEl.classList.remove('loaded');
+  spinner.classList.remove('hidden');
+  imgEl.removeAttribute('data-fb');
+  imgEl.style.display='block';
+
+  imgEl.onload = ()=>{
+    imgEl.classList.add('loaded');
+    spinner.classList.add('hidden');
+  };
+  imgEl.onerror = ()=>{
+    if(!imgEl.dataset.fb){
+      imgEl.dataset.fb='1';
+      imgEl.src = fallbackUrl;
+    } else {
+      spinner.classList.add('hidden');
+    }
+  };
+  imgEl.src = fullUrl;
+  imgEl.alt = img.name;
+
+  document.getElementById('lb-title').textContent = img.name;
+  document.getElementById('lb-desc').textContent = img.desc;
+  document.getElementById('lb-counter').textContent = `${lbIndex+1} / ${currentList.length} — 📁 ${img.cat}`;
+  document.getElementById('lb-open').href = img.url;
+  updateActiveThumb();
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e)=>{
+  const lb = document.getElementById('lightbox');
+  if(!lb.classList.contains('active')) return;
+  if(e.key==='Escape') closeLightbox();
+  else if(e.key==='ArrowLeft') lbNav(1);   // RTL: left arrow = next
+  else if(e.key==='ArrowRight') lbNav(-1); // RTL: right arrow = previous
+  else if(e.key===' ' || e.code==='Space'){ e.preventDefault(); toggleSlideshow(); }
+  else if(e.key==='d' || e.key==='D'){ e.preventDefault(); downloadCurrentImage(); }
+  else if(e.key==='s' || e.key==='S'){ e.preventDefault(); shareCurrentImage(); }
+});
+
+// ══ Share current image ══
+async function shareCurrentImage(){
+  if(!currentList.length) return;
+  const img = currentList[lbIndex];
+  if(!img) return;
+
+  const btn = document.getElementById('lb-share');
+  const iconEl = document.getElementById('lb-share-icon');
+  const textEl = document.getElementById('lb-share-text');
+  const originalIcon = iconEl.textContent;
+  const originalText = textEl.textContent;
+
+  const shareData = {
+    title: img.name,
+    text: `${img.name} — 📁 ${img.cat}`,
+    url: img.url
+  };
+
+  // Try Web Share API (mobile + some modern browsers)
+  if(navigator.share){
+    try {
+      await navigator.share(shareData);
+      showToast(`✅ تمت المشاركة بنجاح`);
+      return;
+    } catch(err){
+      // User cancelled - don't show error
+      if(err.name === 'AbortError') return;
+      // Other errors: fall through to clipboard
+      console.warn('Web Share failed, falling back to clipboard', err);
+    }
+  }
+
+  // Desktop fallback: copy link to clipboard
+  try {
+    await copyToClipboard(img.url);
+    // Visual feedback on button
+    btn.classList.add('copied');
+    iconEl.textContent = '✓';
+    textEl.textContent = 'تم النسخ';
+    showToast(`📋 تم نسخ الرابط إلى الحافظة:\n${img.name}`);
+
+    setTimeout(()=>{
+      btn.classList.remove('copied');
+      iconEl.textContent = originalIcon;
+      textEl.textContent = originalText;
+    }, 2000);
+  } catch(err){
+    console.error(err);
+    showToast(`⚠️ تعذّر نسخ الرابط — ${img.url}`, true);
+  }
+}
+
+async function copyToClipboard(text){
+  // Modern Clipboard API (requires HTTPS or localhost)
+  if(navigator.clipboard && window.isSecureContext){
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  // Legacy fallback using a temporary textarea + execCommand
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  ta.style.top = '0';
+  ta.setAttribute('readonly','');
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  const ok = document.execCommand('copy');
+  document.body.removeChild(ta);
+  if(!ok) throw new Error('execCommand copy failed');
+}
+
+// ══ Download current image ══
+function sanitizeFilename(name){
+  // Remove/replace unsafe characters for filenames across platforms
+  return name.replace(/[\/\\:*?"<>|]/g,'_').replace(/\s+/g,'_').trim() || 'image';
+}
+
+function showToast(msg, isError){
+  const t = document.getElementById('lb-toast');
+  t.textContent = msg;
+  t.classList.toggle('error', !!isError);
+  t.classList.add('show');
+  clearTimeout(t._hideTimer);
+  t._hideTimer = setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+async function downloadCurrentImage(){
+  if(!currentList.length) return;
+  const img = currentList[lbIndex];
+  if(!img) return;
+
+  const btn = document.getElementById('lb-download');
+  if(btn.disabled) return;
+
+  // Build a clean filename: "1_ممشى_الألوان_ليلاً.jpg"
+  const safeName = sanitizeFilename(img.name);
+  const filename = `${lbIndex+1}_${safeName}.jpg`;
+
+  // High-quality source — w2000 gives near-original resolution from Drive thumbnail API
+  const hdUrl = `https://drive.google.com/thumbnail?id=${img.id}&sz=w2000`;
+  const fallbackUrl = `https://lh3.googleusercontent.com/d/${img.id}=w2000`;
+
+  btn.disabled = true;
+  btn.classList.add('loading');
+  showToast(`⏳ جاري تحميل: ${filename}`);
+
+  // Try to fetch as blob so the browser saves with our filename
+  try {
+    let blob = await tryFetchBlob(hdUrl);
+    if(!blob) blob = await tryFetchBlob(fallbackUrl);
+
+    if(blob){
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(()=>URL.revokeObjectURL(blobUrl), 1000);
+      showToast(`✅ تم الحفظ: ${filename}`);
+    } else {
+      // CORS fallback: open in new tab so user can save manually
+      window.open(img.url, '_blank', 'noopener');
+      showToast(`⚠️ افتح الصورة في Drive واحفظها باسم: ${filename}`, true);
+    }
+  } catch(err){
+    console.error(err);
+    window.open(img.url, '_blank', 'noopener');
+    showToast(`⚠️ تعذّر التحميل المباشر — تم فتحها في Drive`, true);
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+  }
+}
+
+async function tryFetchBlob(url){
+  try {
+    const res = await fetch(url, {mode:'cors'});
+    if(!res.ok) return null;
+    const blob = await res.blob();
+    // Validate: must be an image, not an HTML error page
+    if(blob.type && !blob.type.startsWith('image/')) return null;
+    if(blob.size < 1000) return null; // suspiciously small
+    return blob;
+  } catch(e){
+    return null;
+  }
+}
+
+// ══ Touch/Swipe support for mobile (RTL-aware) ══
+(function(){
+  const lb = document.getElementById('lightbox');
+  let touchStartX = 0, touchStartY = 0, touchEndX = 0, touchEndY = 0;
+  const SWIPE_THRESHOLD = 50;    // minimum horizontal distance (px)
+  const VERTICAL_LIMIT = 80;     // ignore swipe if vertical movement exceeds this
+
+  lb.addEventListener('touchstart', (e)=>{
+    if(!lb.classList.contains('active')) return;
+    const t = e.changedTouches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+  }, {passive:true});
+
+  lb.addEventListener('touchend', (e)=>{
+    if(!lb.classList.contains('active')) return;
+    const t = e.changedTouches[0];
+    touchEndX = t.clientX;
+    touchEndY = t.clientY;
+    const dx = touchEndX - touchStartX;
+    const dy = touchEndY - touchStartY;
+
+    // ignore mostly-vertical swipes
+    if(Math.abs(dy) > VERTICAL_LIMIT) return;
+    if(Math.abs(dx) < SWIPE_THRESHOLD) return;
+
+    // RTL: swipe-left (dx < 0) means "next", swipe-right (dx > 0) means "previous"
+    if(dx < 0) lbNav(1);   // swipe left → next
+    else       lbNav(-1);  // swipe right → previous
+  }, {passive:true});
+
+  // Prevent image drag on desktop from interfering with swipe intent
+  const imgEl = document.getElementById('lb-img');
+  imgEl.addEventListener('dragstart', e=>e.preventDefault());
+})();
+</script>
+</body>
+</html>

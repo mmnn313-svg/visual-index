@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفهرس البصري — أمانة منطقة حائل</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --primary: #1A2A4F;
+  --secondary: #F7A5A5;
+  --accent: #FFDBB6;
+  --light: #FFF2EF;
+  --primary-dark: #111f3a;
+  --text-on-primary: #FFF2EF;
+  --card-bg: #fff;
+  --card-border: #f0e8e4;
+  --body-bg: #FFF2EF;
+  --muted: #8a7a75;
+  --tag-bg: rgba(26,42,79,0.08);
+  --tag-color: #1A2A4F;
+}
+
+body{font-family:'Tajawal',sans-serif;background:var(--body-bg);color:var(--primary);min-height:100vh;direction:rtl}
+
+/* ── Header ── */
+.header{
+  background:var(--primary);
+  padding:0 32px;
+  height:72px;
+  display:flex;align-items:center;gap:18px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 16px rgba(26,42,79,0.18);
+}
+.logo-wrap{
+  width:44px;height:44px;
+  background:var(--accent);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.header-titles{}
+.header-main{font-size:17px;font-weight:900;color:var(--light);letter-spacing:.3px}
+.header-sub{font-size:11px;color:var(--secondary);margin-top:2px;font-weight:500}
+.header-badge{
+  margin-right:auto;
+  background:rgba(255,219,182,0.15);
+  border:1px solid rgba(255,219,182,0.3);
+  color:var(--accent);
+  padding:5px 14px;border-radius:20px;
+  font-size:11px;font-weight:600;white-space:nowrap;
+}
+
+/* ── Main ── */
+.main{max-width:1280px;margin:0 auto;padding:24px 20px}
+
+/* ── Stats ── */
+.stats{display:flex;gap:12px;margin-bottom:20px}
+.stat{
+  flex:1;background:var(--primary);
+  border-radius:14px;padding:14px 16px;text-align:center;
+}
+.stat-n{font-size:26px;font-weight:900;color:var(--accent)}
+.stat-l{font-size:11px;color:var(--secondary);margin-top:3px}
+
+/* ── Search box ── */
+.search-wrap{
+  background:var(--primary);
+  border-radius:18px;padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 4px 20px rgba(26,42,79,0.12);
+}
+.search-label{font-size:12px;color:var(--secondary);margin-bottom:10px;font-weight:600;letter-spacing:.5px}
+.search-bar{display:flex;gap:10px;margin-bottom:16px}
+.sinput{
+  flex:1;padding:13px 18px;
+  background:rgba(255,242,239,0.1);
+  border:1px solid rgba(255,219,182,0.3);
+  border-radius:10px;
+  color:var(--light);
+  font-family:'Tajawal',sans-serif;font-size:15px;outline:none;
+}
+.sinput::placeholder{color:rgba(255,242,239,0.4)}
+.sinput:focus{border-color:var(--accent);background:rgba(255,242,239,0.15)}
+.sbtn{
+  padding:13px 24px;
+  background:linear-gradient(135deg,var(--accent),var(--secondary));
+  color:var(--primary);border:none;border-radius:10px;
+  font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:opacity .15s;
+}
+.sbtn:hover{opacity:.9}
+
+/* ── Category buttons ── */
+.cats-label{font-size:11px;color:var(--secondary);margin-bottom:8px;font-weight:600;letter-spacing:.5px}
+.cats{display:flex;flex-wrap:wrap;gap:7px}
+.cat{
+  padding:7px 14px;
+  background:rgba(255,242,239,0.08);
+  border:1px solid rgba(255,219,182,0.2);
+  border-radius:20px;font-size:12px;
+  color:rgba(255,242,239,0.7);
+  cursor:pointer;font-family:'Tajawal',sans-serif;
+  transition:all .15s;user-select:none;
+}
+.cat:hover{background:rgba(255,219,182,0.15);border-color:var(--accent);color:var(--accent)}
+.cat.on{background:var(--accent);border-color:var(--accent);color:var(--primary);font-weight:700}
+
+/* ── Status bar ── */
+.status{
+  padding:11px 18px;border-radius:10px;
+  font-size:13px;text-align:center;margin-bottom:16px;font-weight:600;
+}
+.s-idle{background:rgba(26,42,79,0.06);color:var(--primary);border:1px solid rgba(26,42,79,0.12)}
+.s-ok{background:rgba(26,42,79,0.08);color:var(--primary);border:1px solid rgba(26,42,79,0.15)}
+.s-err{background:rgba(247,165,165,0.15);color:#c0392b;border:1px solid rgba(247,165,165,0.3)}
+
+/* ── Results header ── */
+.rh{
+  font-size:13px;color:var(--muted);
+  margin-bottom:14px;padding-bottom:12px;
+  border-bottom:1px solid var(--card-border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.rh strong{color:var(--primary);font-weight:700}
+
+/* ── Grid ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+
+/* ── Card ── */
+.card{
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:14px;overflow:hidden;
+  text-decoration:none;display:block;
+  transition:all .2s;
+  box-shadow:0 2px 8px rgba(26,42,79,0.06);
+}
+.card:hover{
+  border-color:var(--primary);
+  transform:translateY(-3px);
+  box-shadow:0 8px 28px rgba(26,42,79,0.12);
+}
+.ph{
+  width:100%;height:130px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;
+  background:linear-gradient(135deg,var(--light),var(--accent));
+  border-bottom:1px solid var(--card-border);
+}
+.cinfo{padding:11px 13px}
+.cname{
+  font-size:12px;font-weight:700;color:var(--primary);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px;
+}
+.cdesc{
+  font-size:11px;color:var(--muted);line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.ccat{
+  display:inline-flex;align-items:center;gap:4px;
+  margin-top:8px;font-size:10px;padding:3px 9px;
+  border-radius:5px;
+  background:var(--tag-bg);color:var(--tag-color);font-weight:600;
+}
+
+/* ── Divider ── */
+.section-title{
+  font-size:14px;font-weight:800;color:var(--primary);
+  margin:20px 0 12px;padding-right:12px;
+  border-right:3px solid var(--accent);
+}
+
+@media(max-width:600px){
+  .stats{flex-wrap:wrap}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .header-badge{display:none}
+  .header-main{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="header">
+  <div class="logo-wrap">🗂</div>
+  <div class="header-titles">
+    <div class="header-main">الفهرس البصري — أمانة منطقة حائل</div>
+    <div class="header-sub">إدارة الإعلام والاتصال المؤسسي</div>
+  </div>
+  <div class="header-badge">📸 108 صورة مفهرسة</div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="sn-total">108</div><div class="stat-l">إجمالي الصور</div></div>
+    <div class="stat"><div class="stat-n" id="sn-res">—</div><div class="stat-l">نتائج البحث</div></div>
+    <div class="stat"><div class="stat-n">12</div><div class="stat-l">الفئات</div></div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <div class="search-label">🔍 بحث بالمحتوى</div>
+    <div class="search-bar">
+      <input class="sinput" id="sq" placeholder="اكتب: احتفال، عمال، يزرعون، أمطار، جبال، رالي..." onkeyup="doSearch()"/>
+      <button class="sbtn" onclick="doSearch()">بحث</button>
+    </div>
+    <div class="cats-label">📂 تصفح حسب الفئة</div>
+    <div class="cats" id="cats-wrap"></div>
+  </div>
+
+  <!-- Status -->
+  <div id="status" class="status s-idle">اختر فئة أو اكتب كلمة للبحث في 108 صورة</div>
+
+  <!-- Results header -->
+  <div id="rh" style="display:none" class="rh"></div>
+
+  <!-- Grid -->
+  <div id="grid" class="grid"></div>
+
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// الفهرس — كل صورة: id, name, url, cat, desc
+// cat = الفئة الوحيدة للصورة
+// ══════════════════════════════════════════
+const INDEX = [
+
+  // ══ حائل الخضراء — حدائق وممشى ══
+  {id:"1vJo8F6S4eQjL1t0WqgbeJK-RGfXlppN1",name:"ممشى الألوان ليلاً",url:"https://drive.google.com/file/d/1vJo8F6S4eQjL1t0WqgbeJK-RGfXlppN1/view",cat:"حدائق وممشى",desc:"دوار مضيء بالألوان ليلاً، أضواء برتقالية، ممشى دائري، سيارات، إضاءة"},
+  {id:"1nQf2HIJmJVWuvA18ugXlZ7aUBKmZpfaO",name:"حائل الخضراء — شارع رئيسي",url:"https://drive.google.com/file/d/1nQf2HIJmJVWuvA18ugXlZ7aUBKmZpfaO/view",cat:"حدائق وممشى",desc:"شارع رئيسي، تمثال ذهبي، نخيل، سيارات، نهار"},
+  {id:"1Yu4EVzm4DRRfQzUk1YEqtGxjQQlo5yl3",name:"حديقة وأشخاص يمشون",url:"https://drive.google.com/file/d/1Yu4EVzm4DRRfQzUk1YEqtGxjQQlo5yl3/view",cat:"حدائق وممشى",desc:"حديقة، ممشى، أشخاص يمشون، نخيل، جبال، عشب"},
+  {id:"17nubc5tmP_7EYHFtE8UgaARZatbTAFxh",name:"ممشى مشاة نهاراً",url:"https://drive.google.com/file/d/17nubc5tmP_7EYHFtE8UgaARZatbTAFxh/view",cat:"حدائق وممشى",desc:"ممشى مشاة، أشخاص يمشون، أشجار صفراء، جبال"},
+  {id:"1Dsv4Vp5C-zgon5HhZq7p-K44BuNUVpdF",name:"طفل يركب دراجة في الممشى",url:"https://drive.google.com/file/d/1Dsv4Vp5C-zgon5HhZq7p-K44BuNUVpdF/view",cat:"حدائق وممشى",desc:"ممشى، طفل يركب دراجة، أشجار مزهرة، أطفال"},
+  {id:"1K3-w9l-gLuQgE5tob0nZB_oGZsg5BIHw",name:"حديقة واسعة وأشخاص",url:"https://drive.google.com/file/d/1K3-w9l-gLuQgE5tob0nZB_oGZsg5BIHw/view",cat:"حدائق وممشى",desc:"حديقة واسعة، أشخاص يمشون، نخيل، عشب أخضر، جبال"},
+  {id:"1-cLPK9TOWnK2Na5KWjMxF8M_CUnhyTvL",name:"حديقة — أشخاص ونخيل",url:"https://drive.google.com/file/d/1-cLPK9TOWnK2Na5KWjMxF8M_CUnhyTvL/view",cat:"حدائق وممشى",desc:"حديقة، أشخاص يمشون، نخيل، عشب، جبال"},
+  {id:"1wzZX9rcUTO3qXnhSEI63c3ElqoxNoJ2A",name:"زوجان يمشيان في الممشى",url:"https://drive.google.com/file/d/1wzZX9rcUTO3qXnhSEI63c3ElqoxNoJ2A/view",cat:"حدائق وممشى",desc:"ممشى، زوجان يمشيان، أشجار صفراء، هادئ"},
+  {id:"1tdUx9TQQtH0JUmiKApfDKb5HOS6VfK2O",name:"زوجان وأزهار ملونة",url:"https://drive.google.com/file/d/1tdUx9TQQtH0JUmiKApfDKb5HOS6VfK2O/view",cat:"حدائق وممشى",desc:"زوجان يمشيان، أزهار ملونة، أشجار، ألعاب أطفال في الخلف"},
+  {id:"1xOytD7F8GShLu05TauXM6A4XQgiZnqjN",name:"ممشى واسع وعشب",url:"https://drive.google.com/file/d/1xOytD7F8GShLu05TauXM6A4XQgiZnqjN/view",cat:"حدائق وممشى",desc:"ممشى واسع، أشخاص يمشون، نجيلة، إضاءة، جبال"},
+  {id:"1QySWGVz9rTKPKvP8ybRsufhvQqPfMJuP",name:"ممشى ليلي إضاءة زرقاء",url:"https://drive.google.com/file/d/1QySWGVz9rTKPKvP8ybRsufhvQqPfMJuP/view",cat:"حدائق وممشى",desc:"ممشى ليلي مضيء، أشجار خضراء، إضاءة زرقاء، هادئ"},
+  {id:"1rnjX_js4Cd6uncE4BdqneOUfFLDuL_z2",name:"عائلة في الحديقة",url:"https://drive.google.com/file/d/1rnjX_js4Cd6uncE4BdqneOUfFLDuL_z2/view",cat:"حدائق وممشى",desc:"عائلة، أب وأطفال، طفل يركب دراجة، حديقة، عشب"},
+  {id:"1midxSnR1GCg49RZ10NoH5O6WbFTMmCFq",name:"زهور حمراء وبيضاء",url:"https://drive.google.com/file/d/1midxSnR1GCg49RZ10NoH5O6WbFTMmCFq/view",cat:"حدائق وممشى",desc:"حديقة، زهور حمراء وبيضاء، نخيل، جبال"},
+  {id:"1eFg68kgdq_0SmWxFz_UiFsTscj4is8lg",name:"حديقة ونخلة وجبال",url:"https://drive.google.com/file/d/1eFg68kgdq_0SmWxFz_UiFsTscj4is8lg/view",cat:"حدائق وممشى",desc:"حديقة، نخلة، ألعاب أطفال ملونة، جبال صخرية"},
+
+  // ══ تصوير جوي — درون ══
+  {id:"1gqR2CCi7vcVm9WSL1rnXUqvB-rwR4-fG",name:"حديقة من الجو — مغرب",url:"https://drive.google.com/file/d/1gqR2CCi7vcVm9WSL1rnXUqvB-rwR4-fG/view",cat:"تصوير جوي",desc:"حديقة من الجو، وقت المغرب، ألعاب أطفال، شارع، جبال، غيوم"},
+  {id:"1LiGFTLB-z9_CZt6PRT-24ZcQl-rtwPRi",name:"شارع رئيسي من الجو — غروب",url:"https://drive.google.com/file/d/1LiGFTLB-z9_CZt6PRT-24ZcQl-rtwPRi/view",cat:"تصوير جوي",desc:"شارع رئيسي من الجو، غروب، حديقة، مباني، جبال"},
+  {id:"1JNmIZKNDJSscgcY9hm5Od26lcZAwSwpd",name:"حديقة غروب — أسر جالسة",url:"https://drive.google.com/file/d/1JNmIZKNDJSscgcY9hm5Od26lcZAwSwpd/view",cat:"تصوير جوي",desc:"حديقة، غروب الشمس، أسر تجلس، عشب، نخيل، جبال"},
+  {id:"1sO4mh98a1qmHl8402ySpXKHmAaelTNwV",name:"حائل ليلاً من الجو",url:"https://drive.google.com/file/d/1sO4mh98a1qmHl8402ySpXKHmAaelTNwV/view",cat:"تصوير جوي",desc:"حائل ليلاً من الجو، شارع مضيء، حدائق، جبال، غروب"},
+  {id:"1TZG4ZluNpuAfq0QBQGYkSbJR2jtP6i5r",name:"ملعب رياضي ليلاً من الجو",url:"https://drive.google.com/file/d/1TZG4ZluNpuAfq0QBQGYkSbJR2jtP6i5r/view",cat:"تصوير جوي",desc:"حديقة رياضية، ملعب كرة قدم، ألعاب أطفال، أضواء، ليلاً"},
+  {id:"1EaMiieMnQg6bcno3zd1TZVzSgIjHcNJu",name:"مدينة وملاعب ليلاً",url:"https://drive.google.com/file/d/1EaMiieMnQg6bcno3zd1TZVzSgIjHcNJu/view",cat:"تصوير جوي",desc:"مدينة ليلاً، ملاعب كرة قدم مضاءة، مسجد، شوارع"},
+  {id:"1cBg11566pNDpAVG8ld8itA5hHnLC5c8s",name:"شارع وحديقة من الجو",url:"https://drive.google.com/file/d/1cBg11566pNDpAVG8ld8itA5hHnLC5c8s/view",cat:"تصوير جوي",desc:"شارع رئيسي، حديقة، ألعاب أطفال، جبال صخرية"},
+  {id:"1WXvejyiOImG1ZjNjCaETzf2-rzssaaFI",name:"شارع تجاري من الجو",url:"https://drive.google.com/file/d/1WXvejyiOImG1ZjNjCaETzf2-rzssaaFI/view",cat:"تصوير جوي",desc:"شارع تجاري، ممشى متموج، أمطار، مباني سكنية"},
+  {id:"1z8iv9uh64BxAD26ajUMMAXkdKMHdPMmD",name:"حائل الخضراء من الجو",url:"https://drive.google.com/file/d/1z8iv9uh64BxAD26ajUMMAXkdKMHdPMmD/view",cat:"تصوير جوي",desc:"تصوير جوي، حائل، خضراء، طبيعة"},
+
+  // ══ أمطار وطقس ══
+  {id:"1Q23vuQZeTmqzdf-6YVnwJ2Igd9D_nf1V",name:"دوار ضخم — يوم ممطر",url:"https://drive.google.com/file/d/1Q23vuQZeTmqzdf-6YVnwJ2Igd9D_nf1V/view",cat:"أمطار وطقس",desc:"دوار ضخم، شاشة LED، طريق رئيسي، أمطار، طقس غائم، صحراء"},
+  {id:"19ue84PlfxDA7jlMffy09eKNnHspathgu",name:"حائل — أمطار أبريل 2026",url:"https://drive.google.com/file/d/19ue84PlfxDA7jlMffy09eKNnHspathgu/view",cat:"أمطار وطقس",desc:"حائل من الجو، أمطار، مسجد كبير، شارع رئيسي، غيوم داكنة"},
+  {id:"1eMnNb4HqJlSK2A9yFHDQFaFzRqJL90Z5",name:"شوارع بعد المطر",url:"https://drive.google.com/file/d/1eMnNb4HqJlSK2A9yFHDQFaFzRqJL90Z5/view",cat:"أمطار وطقس",desc:"حائل من الجو، شارع رئيسي، حديقة، غيوم ماطرة"},
+
+  // ══ عمال وتشجير ══
+  {id:"17Q4nu-DO18CRlbrxjpILpqAtFAYH3HmO",name:"عامل يزرع زهور — من الجو",url:"https://drive.google.com/file/d/17Q4nu-DO18CRlbrxjpILpqAtFAYH3HmO/view",cat:"عمال وتشجير",desc:"عامل يزرع زهور حمراء، من الجو، سترة صفراء، ري، تشجير"},
+  {id:"1KpqhDimLKngzcCmYQvrshiY_6mO2Vly7",name:"عمال يزرعون على الشارع",url:"https://drive.google.com/file/d/1KpqhDimLKngzcCmYQvrshiY_6mO2Vly7/view",cat:"عمال وتشجير",desc:"عمال يزرعون زهور على شارع، شاحنة ورود، سترة صفراء، من الجو"},
+  {id:"15fHW3j0LmPfiGOI04zKGD8sBV_WmOO-C",name:"تشجير زهور العيد 3",url:"https://drive.google.com/file/d/15fHW3j0LmPfiGOI04zKGD8sBV_WmOO-C/view",cat:"عمال وتشجير",desc:"عمال تشجير، زهور، نباتات، بيئة"},
+  {id:"1s2Pv1YI5ExNtY6e62QntFHsE0VYFxNrz",name:"تشجير زهور العيد 4",url:"https://drive.google.com/file/d/1s2Pv1YI5ExNtY6e62QntFHsE0VYFxNrz/view",cat:"عمال وتشجير",desc:"عمال، زراعة، تشجير، زهور"},
+  {id:"1XfkiQhViv-SHRLn0bU9G3rDYgk_gOwNU",name:"تشجير زهور العيد 5",url:"https://drive.google.com/file/d/1XfkiQhViv-SHRLn0bU9G3rDYgk_gOwNU/view",cat:"عمال وتشجير",desc:"عمال، زراعة، تشجير، زهور"},
+  {id:"1ktOf57lN_FfwLycNToqrwVJO04zuHGUm",name:"تشجير زهور العيد 6",url:"https://drive.google.com/file/d/1ktOf57lN_FfwLycNToqrwVJO04zuHGUm/view",cat:"عمال وتشجير",desc:"عمال، زراعة، زهور ملونة"},
+  {id:"1Y6mAHSfibgI3xw1n4VrB-AZ0n0YcjcT5",name:"تشجير زهور العيد 7",url:"https://drive.google.com/file/d/1Y6mAHSfibgI3xw1n4VrB-AZ0n0YcjcT5/view",cat:"عمال وتشجير",desc:"عمال تشجير، زهور، نباتات"},
+  {id:"1x8XRFgxa3yUcaDKsiqmfLwSx73xxVqpj",name:"تشجير زهور العيد 8",url:"https://drive.google.com/file/d/1x8XRFgxa3yUcaDKsiqmfLwSx73xxVqpj/view",cat:"عمال وتشجير",desc:"عمال، زراعة، تشجير، زهور"},
+
+  // ══ يوم التأسيس ══
+  {id:"1ExApqFIBcMFN7lehj143G5u8bxJPz8to",name:"إطلاق بالونات — التأسيس 2025",url:"https://drive.google.com/file/d/1ExApqFIBcMFN7lehj143G5u8bxJPz8to/view",cat:"يوم التأسيس",desc:"احتفال يوم التأسيس 2025، إطلاق بالونات حمراء وبيضاء، حشد، نخيل"},
+  {id:"10Si4gXKsmonDbS4i_Q7ifHtH9rAfA3tT",name:"حائل ليلة التأسيس 2025 — درون",url:"https://drive.google.com/file/d/10Si4gXKsmonDbS4i_Q7ifHtH9rAfA3tT/view",cat:"يوم التأسيس",desc:"شارع مكتظ بالسيارات ليلة التأسيس، جبال عجا، أضواء"},
+  {id:"1EDHGsjw0WlGH2JN7SeC1X4DB4UNqe3vt",name:"ألعاب نارية — التأسيس 2024",url:"https://drive.google.com/file/d/1EDHGsjw0WlGH2JN7SeC1X4DB4UNqe3vt/view",cat:"يوم التأسيس",desc:"ألعاب نارية فوق الجبال ليلاً، ألوان خضراء وحمراء، تأسيس 2024"},
+  {id:"1ws-Yh-NrQbToTh2iuPGy93uxpzeFRGkw",name:"عرض طائرات مضيئة — التأسيس 2024",url:"https://drive.google.com/file/d/1ws-Yh-NrQbToTh2iuPGy93uxpzeFRGkw/view",cat:"يوم التأسيس",desc:"عرض طائرات مضيئة في السماء، صورة وجه، حائل ليلاً من الجو"},
+  {id:"1ZosRROjl2PaC20WxfPVdd2DJcukLGYgB",name:"فعالية تراثية ليلية — التأسيس",url:"https://drive.google.com/file/d/1ZosRROjl2PaC20WxfPVdd2DJcukLGYgB/view",cat:"يوم التأسيس",desc:"فعالية تراثية ليلية، رجلان، إضاءة وأقمار، احتفال"},
+  {id:"1JWU-Dp_Xk9Iq2YssX79uNzmORGRosDpr",name:"التأسيس 2025 — لقطة 2",url:"https://drive.google.com/file/d/1JWU-Dp_Xk9Iq2YssX79uNzmORGRosDpr/view",cat:"يوم التأسيس",desc:"احتفال يوم التأسيس 2025"},
+  {id:"1IurUGbHfwBgW3kQx6pg8DMV8ARDqwODW",name:"التأسيس 2024 — درون",url:"https://drive.google.com/file/d/1IurUGbHfwBgW3kQx6pg8DMV8ARDqwODW/view",cat:"يوم التأسيس",desc:"تصوير جوي، تأسيس 2024، حائل"},
+
+  // ══ اليوم الوطني ══
+  {id:"1b74IOEHwsCWajHS33nAr2tQ14R3aYFwt",name:"حفل اليوم الوطني — مسرح ليلي",url:"https://drive.google.com/file/d/1b74IOEHwsCWajHS33nAr2tQ14R3aYFwt/view",cat:"اليوم الوطني",desc:"حفل ليلي، مسرح ضخم، شاشات LED، حشد، أضواء، عزنا بطبيعتنا"},
+  {id:"1x2xGayoCFtBeLMCgz-JmRkyUZLO7L7qc",name:"اليوم الوطني من الجو",url:"https://drive.google.com/file/d/1x2xGayoCFtBeLMCgz-JmRkyUZLO7L7qc/view",cat:"اليوم الوطني",desc:"حفل وطني من الجو ليلاً، مسرح، جبال مضاءة بالألوان"},
+  {id:"16H7s7dcqSIABIPkM-jxI0M92Qtwk4jbT",name:"اليوم الوطني — لقطة 1",url:"https://drive.google.com/file/d/16H7s7dcqSIABIPkM-jxI0M92Qtwk4jbT/view",cat:"اليوم الوطني",desc:"احتفال اليوم الوطني، حشد، فعالية"},
+  {id:"1haiwpxbS7s1RPNmsuTHug288oPPpbbmV",name:"أعلام سعودية — يوم العلم",url:"https://drive.google.com/file/d/1haiwpxbS7s1RPNmsuTHug288oPPpbbmV/view",cat:"اليوم الوطني",desc:"أعلام سعودية خضراء على شارع حائل، يوم العلم"},
+
+  // ══ أعياد ورمضان ══
+  {id:"1Q2rv4OqSLCYVGfekZN5j6MsicA7ctlVB",name:"صلاة العيد من الجو",url:"https://drive.google.com/file/d/1Q2rv4OqSLCYVGfekZN5j6MsicA7ctlVB/view",cat:"أعياد ورمضان",desc:"صلاة العيد، مصلى، حشد، جبال، درون، سيارات"},
+  {id:"1Qxmvkz_1qILK9dpSaDDcQKsgHh6w5esO",name:"موسم رمضان 2024 — ليلي",url:"https://drive.google.com/file/d/1Qxmvkz_1qILK9dpSaDDcQKsgHh6w5esO/view",cat:"أعياد ورمضان",desc:"فعالية رمضان 2024 ليلاً، درون، حشد، إضاءة، ملعب، نخيل"},
+  {id:"1jcAdwcJww3w9Q5Px-rd1PBjIiO5yarvc",name:"رمضان 2024 — مشهد",url:"https://drive.google.com/file/d/1jcAdwcJww3w9Q5Px-rd1PBjIiO5yarvc/view",cat:"أعياد ورمضان",desc:"فعالية رمضان 2024، ليلي، احتفال، ناس"},
+  {id:"1O_1-z6w7M2TLuFiLTEKOdav2Wb4LDSJl",name:"الأعياد — فعالية",url:"https://drive.google.com/file/d/1O_1-z6w7M2TLuFiLTEKOdav2Wb4LDSJl/view",cat:"أعياد ورمضان",desc:"فعالية العيد، احتفال، ناس"},
+
+  // ══ صيف حائل وفعاليات ══
+  {id:"1Wx2MA7hXSrmKhNZhSZGOkmUzvKxijf1v",name:"صيف حائل — فعالية ليلية",url:"https://drive.google.com/file/d/1Wx2MA7hXSrmKhNZhSZGOkmUzvKxijf1v/view",cat:"فعاليات وأحداث",desc:"صيف حائل، فعالية ليلية، ألوان أرجوانية، حشد، جبال، ألعاب أطفال"},
+  {id:"1Q2rv4OqSLCYVGfekZN5j6MsicA7ctlVB",name:"الأعياد — صلاة ومصلى",url:"https://drive.google.com/file/d/1Q2rv4OqSLCYVGfekZN5j6MsicA7ctlVB/view",cat:"فعاليات وأحداث",desc:"مصلى العيد من الجو، حشد كبير، جبال، درون"},
+  {id:"1ok6l8WSJdhzIEQmCnImU9QKKf2uEUh2i",name:"كأس العالم — شارع نخيل",url:"https://drive.google.com/file/d/1ok6l8WSJdhzIEQmCnImU9QKKf2uEUh2i/view",cat:"فعاليات وأحداث",desc:"كأس العالم، شارع، نخيل، بانرات أهلاً بالعالم، سيارات"},
+  {id:"1uCgB0KJyd5P55yx2DVFiE4Y2JL16o3Xx",name:"كأس العالم — شارع 2",url:"https://drive.google.com/file/d/1uCgB0KJyd5P55yx2DVFiE4Y2JL16o3Xx/view",cat:"فعاليات وأحداث",desc:"كأس العالم، شارع، نخيل، بانرات"},
+  {id:"1uNWzYLrpvSdjtEhjmtXvB-9Uxk3Nwvuc",name:"بطولة البلوت",url:"https://drive.google.com/file/d/1uNWzYLrpvSdjtEhjmtXvB-9Uxk3Nwvuc/view",cat:"فعاليات وأحداث",desc:"بطولة البلوت، لعبة، رجال، اجتماع"},
+  {id:"1g7ku38L6lMYwEnsfOWMApfROE3SjAls_",name:"جائزة بصمة",url:"https://drive.google.com/file/d/1g7ku38L6lMYwEnsfOWMApfROE3SjAls_/view",cat:"فعاليات وأحداث",desc:"جائزة بصمة، تكريم، فعالية، أشخاص"},
+
+  // ══ رياضة ══
+  {id:"1A5bGAi2xlcmnKEJLBE1z_QL_Q3vCTt2F",name:"رالي حائل 2025",url:"https://drive.google.com/file/d/1A5bGAi2xlcmnKEJLBE1z_QL_Q3vCTt2F/view",cat:"رياضة",desc:"رالي حائل 2025، سيارات سباق، رياضة"},
+  {id:"10Etqb9hh-e3eQalZCTXY5pi5HoMuEsXo",name:"رالي حائل 2025 — 2",url:"https://drive.google.com/file/d/10Etqb9hh-e3eQalZCTXY5pi5HoMuEsXo/view",cat:"رياضة",desc:"رالي حائل 2025، سيارات سباق"},
+  {id:"16ljw3xnn4KnFCME4Ac4-jQoiwS_RbcBS",name:"رالي حائل 2025 — 3",url:"https://drive.google.com/file/d/16ljw3xnn4KnFCME4Ac4-jQoiwS_RbcBS/view",cat:"رياضة",desc:"رالي حائل 2025، سيارات سباق"},
+  {id:"1eDG04_72NSycH7s7nfNHstCuNFr4BCir",name:"بطولة الخيل",url:"https://drive.google.com/file/d/1eDG04_72NSycH7s7nfNHstCuNFr4BCir/view",cat:"رياضة",desc:"بطولة الخيل، خيول، رياضة فروسية"},
+  {id:"1WD4cdKVEBr49Kw3V51gS5alCy1LMAmPH",name:"بطولة الخيل — 2",url:"https://drive.google.com/file/d/1WD4cdKVEBr49Kw3V51gS5alCy1LMAmPH/view",cat:"رياضة",desc:"بطولة الخيل، خيول، فروسية"},
+
+  // ══ زيارات ومسؤولون ══
+  {id:"1GRDPzdYCCIrCdopWBrkYA2k-YmvUMuAI",name:"زيارة وزير السياحة",url:"https://drive.google.com/file/d/1GRDPzdYCCIrCdopWBrkYA2k-YmvUMuAI/view",cat:"زيارات ومسؤولون",desc:"زيارة مسؤولين، وزير السياحة، نائب الأمير، لقاء، اجتماع"},
+  {id:"193x5xAB2RWsitHxgsAgb8rYYvZGbstC8",name:"زيارة نائب الأمير",url:"https://drive.google.com/file/d/193x5xAB2RWsitHxgsAgb8rYYvZGbstC8/view",cat:"زيارات ومسؤولون",desc:"زيارة مسؤولين، نائب الأمير، اجتماع، لقاء رسمي"},
+  {id:"1c3NWzkpUGfj2GM2QbMTe1lJh-A5kN9tv",name:"زيارة مسؤولين — 3",url:"https://drive.google.com/file/d/1c3NWzkpUGfj2GM2QbMTe1lJh-A5kN9tv/view",cat:"زيارات ومسؤولون",desc:"زيارة مسؤولين، لقاء رسمي"},
+
+  // ══ بيئة وطبيعة ══
+  {id:"1MdVHg6WYNzcZ3D3R9QwlBOA8b2AMVbUd",name:"أسبوع البيئة — طبيعة",url:"https://drive.google.com/file/d/1MdVHg6WYNzcZ3D3R9QwlBOA8b2AMVbUd/view",cat:"بيئة وطبيعة",desc:"أسبوع البيئة، أشجار، خضرة، نباتات، تشجير"},
+  {id:"1Ej_-RxgYVW9Cl4ukF6VbQt8YM77-irwQ",name:"أسبوع البيئة — 2",url:"https://drive.google.com/file/d/1Ej_-RxgYVW9Cl4ukF6VbQt8YM77-irwQ/view",cat:"بيئة وطبيعة",desc:"أسبوع البيئة، أشجار، تشجير، زراعة"},
+  {id:"1gmlelK81H3NxJCA3iZRRLzNG7gV59T4N",name:"مبادرة مآوي البرد — أمانة حائل",url:"https://drive.google.com/file/d/1gmlelK81H3NxJCA3iZRRLzNG7gV59T4N/view",cat:"بيئة وطبيعة",desc:"إنفوغرافيك، مبادرة مآوي البرد للقطط والطيور، بيئة، رعاية الحيوانات"},
+
+  // ══ جماليات المدينة ══
+  {id:"1lcJCjVpEaTzScynNFHUWzQxgV2BAJDJq",name:"جبال حائل — جماليات شتاء",url:"https://drive.google.com/file/d/1lcJCjVpEaTzScynNFHUWzQxgV2BAJDJq/view",cat:"جماليات المدينة",desc:"جبال حائل، جماليات الشتاء، مناظر طبيعية"},
+  {id:"1xDtWfT-L_CdjP_0dGd6jX9Y-kCqc4zce",name:"جبال حائل 2",url:"https://drive.google.com/file/d/1xDtWfT-L_CdjP_0dGd6jX9Y-kCqc4zce/view",cat:"جماليات المدينة",desc:"جبال حائل، مناظر طبيعية، جماليات"},
+  {id:"11N5hzaix75B7jK0rZTK4Gkcd9TwjhFap",name:"غروب الشمس على حائل",url:"https://drive.google.com/file/d/11N5hzaix75B7jK0rZTK4Gkcd9TwjhFap/view",cat:"جماليات المدينة",desc:"غروب الشمس، سماء برتقالية، جبال، مشهد بانورامي لحائل"},
+  {id:"1sPaUX4maPh43_m-2tCR24XjEpk-50NDj",name:"حائل ليلاً — درون",url:"https://drive.google.com/file/d/1sPaUX4maPh43_m-2tCR24XjEpk-50NDj/view",cat:"جماليات المدينة",desc:"حائل ليلاً من الجو، ملاعب مضاءة، شوارع، جبال"},
+  {id:"1H9Q89rUFuBn3VZHEXlYh3Fhurx2iCjjv",name:"جبال عجا — جماليات",url:"https://drive.google.com/file/d/1H9Q89rUFuBn3VZHEXlYh3Fhurx2iCjjv/view",cat:"جماليات المدينة",desc:"جبال عجا، مضيئة ليلاً، جماليات، أشخاص"},
+  {id:"183NlLrqkrM0aCzAzk-2Js0TZrkk9qH9Z",name:"نافورة وجبال",url:"https://drive.google.com/file/d/183NlLrqkrM0aCzAzk-2Js0TZrkk9qH9Z/view",cat:"جماليات المدينة",desc:"نافورة، تمثال، جبال، سماء زرقاء، جمال المدينة"},
+];
+
+// ══ فئات مع أيقونات ══
+const CATS = [
+  {key:"حدائق وممشى",   icon:"🌳"},
+  {key:"تصوير جوي",    icon:"🚁"},
+  {key:"أمطار وطقس",   icon:"🌧"},
+  {key:"عمال وتشجير",  icon:"👷"},
+  {key:"يوم التأسيس",  icon:"🎉"},
+  {key:"اليوم الوطني", icon:"🇸🇦"},
+  {key:"أعياد ورمضان", icon:"🌙"},
+  {key:"فعاليات وأحداث",icon:"🎪"},
+  {key:"رياضة",        icon:"⚽"},
+  {key:"زيارات ومسؤولون",icon:"🤝"},
+  {key:"بيئة وطبيعة",  icon:"🌿"},
+  {key:"جماليات المدينة",icon:"🏙"},
+];
+
+let activeCAT = null;
+
+// بناء أزرار الفئات
+const wrap = document.getElementById('cats-wrap');
+CATS.forEach(c=>{
+  const b = document.createElement('button');
+  b.className='cat'; b.textContent=c.icon+' '+c.key;
+  b.onclick=()=>filterByCat(c.key, b);
+  wrap.appendChild(b);
+});
+
+function filterByCat(cat, btn){
+  // toggle
+  if(activeCAT === cat){ activeCAT=null; document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on')); showAll(); return; }
+  activeCAT = cat;
+  document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('sq').value='';
+  const res = INDEX.filter(img=>img.cat===cat);
+  render(res, `📂 ${cat}`, true);
+}
+
+function doSearch(){
+  const q = document.getElementById('sq').value.trim().toLowerCase();
+  if(!q){ showAll(); return; }
+  activeCAT=null; document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on'));
+  if(q.length<2) return;
+  const res = INDEX.filter(img=>{
+    const hay=(img.name+' '+img.desc+' '+img.cat).toLowerCase();
+    return q.split(' ').every(t=>t.length<2||hay.includes(t));
+  });
+  render(res, `🔍 "${q}"`, false);
+}
+
+function showAll(){
+  document.getElementById('status').className='status s-idle';
+  document.getElementById('status').textContent='اختر فئة أو اكتب كلمة للبحث في '+INDEX.length+' صورة';
+  document.getElementById('rh').style.display='none';
+  document.getElementById('grid').innerHTML='';
+  document.getElementById('sn-res').textContent='—';
+}
+
+function render(list, label, isCat){
+  const st=document.getElementById('status');
+  const rh=document.getElementById('rh');
+  const grid=document.getElementById('grid');
+  document.getElementById('sn-res').textContent=list.length;
+
+  if(list.length===0){
+    st.className='status s-err'; st.textContent='لا توجد نتائج — جرب كلمة أخرى';
+    rh.style.display='none'; grid.innerHTML=''; return;
+  }
+
+  st.className='status s-ok';
+  st.textContent=`✅ ${list.length} صورة`;
+  rh.style.display='flex';
+  rh.innerHTML=`<span>عرض <strong>${list.length} صورة</strong> — ${label}</span>
+    <span style="font-size:11px;color:var(--muted)">اضغط على أي صورة لفتحها في Drive</span>`;
+
+  // اجمع حسب الفئة إذا بحث نصي
+  let html='';
+  if(!isCat){
+    const groups={};
+    list.forEach(img=>{groups[img.cat]=groups[img.cat]||[];groups[img.cat].push(img);});
+    Object.entries(groups).forEach(([cat,imgs])=>{
+      const c=CATS.find(x=>x.key===cat);
+      html+=`<div style="grid-column:1/-1" class="section-title">${c?c.icon:''} ${cat} (${imgs.length})</div>`;
+      imgs.forEach(img=>{ html+=cardHTML(img); });
+    });
+  } else {
+    list.forEach(img=>{ html+=cardHTML(img); });
+  }
+  grid.innerHTML=html;
+}
+
+function cardHTML(img){
+  return `<a class="card" href="${img.url}" target="_blank" rel="noopener">
+    <div class="ph">🖼</div>
+    <div class="cinfo">
+      <div class="cname">${img.name}</div>
+      <div class="cdesc">${img.desc}</div>
+      <span class="ccat">📁 ${img.cat}</span>
+    </div>
+  </a>`;
+}
+</script>
+</body>
+</html>
